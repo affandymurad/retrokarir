@@ -34,7 +34,6 @@ retrokarir/
 - Node.js v20+
 - npm v10+
 - API Key Gemini dari https://aistudio.google.com/app/apikey
-- Netlify CLI: `npm install -g netlify-cli`
 
 ---
 
@@ -44,22 +43,21 @@ retrokarir/
 git clone https://github.com/affandymurad/retrokarir.git
 cd retrokarir
 
-# Install dependencies functions (root)
-npm install
-
-# Install dependencies frontend
-cd frontend && npm install && cd ..
+# Install semua dependensi (root + backend + frontend) sekaligus.
+# Jangan hanya `npm install` — itu tidak memasang backend & frontend.
+npm run setup
 ```
 
 ---
 
 ### 3. Konfigurasi API Key
 
-Buat file `.env` di root folder:
+Buat file `backend/.env`:
 
 ```env
 GEMINI_API_KEY=AIzaSy_YOUR_ACTUAL_KEY_HERE
-GEMINI_MODEL=gemini-3-flash-preview
+# Opsional. Default: gemini-3.1-flash-lite, lalu fallback ke gemini-3.5-flash-lite
+GEMINI_MODEL=gemini-3.1-flash-lite
 
 # Opsional — Ollama lokal
 OLLAMA_BASE_URL=http://localhost:11434
@@ -72,21 +70,11 @@ OLLAMA_MODEL=llama3
 
 ### 4. Menjalankan Development Server
 
-**Terminal 1 — Vite:**
 ```bash
-cd frontend
 npm run dev
-# Frontend berjalan di http://localhost:5173
 ```
 
-**Terminal 2 — Netlify Dev (Functions + Proxy):**
-```bash
-cd retrokarir   # root
-netlify dev --target-port 5173
-# Buka http://localhost:8888
-```
-
-> Gunakan http://localhost:8888 (bukan 5173) agar `/api/*` terhubung ke Netlify Functions.
+Satu perintah ini menjalankan backend (port 3001) dan frontend. Buka http://localhost:5173.
 
 ---
 
@@ -117,7 +105,7 @@ git push
 | Key | Value |
 |-----|-------|
 | `GEMINI_API_KEY` | API Key Anda |
-| `GEMINI_MODEL` | `gemini-3-flash-preview` |
+| `GEMINI_MODEL` | `gemini-3.1-flash-lite` (opsional; atau `GEMINI_MODELS` dipisah koma untuk fallback) |
 
 5. Klik Deploy site ✅
 
@@ -139,7 +127,7 @@ git push
 | Error | Solusi |
 |-------|--------|
 | `GEMINI_API_KEY belum dikonfigurasi` | Set env var di Netlify Dashboard atau file `.env` |
-| `404 Not Found` di `/api/analyze` | Pastikan Netlify Dev berjalan di port 8888 |
+| `404 Not Found` di `/api/analyze` | Pastikan `npm run dev` berjalan (backend port 3001) |
 | `Teks PDF tidak dapat dibaca` | Pastikan PDF berisi teks (bukan scan/image) |
 | `Function timeout` | Gemini butuh waktu — timeout diset 26 detik |
 | `Ollama error` | Pastikan Ollama berjalan (`ollama serve`) |
@@ -152,7 +140,7 @@ git push
 |-------|-----------|
 | Frontend | React 18 + Vite 5 |
 | Serverless Functions | Netlify Functions (esbuild) |
-| AI (Cloud) | Google Gemini 2.5 Flash |
+| AI (Cloud) | Google Gemini 3.1 / 3.5 Flash-Lite |
 | AI (Local) | Ollama (llama3/mistral/dll) |
 | PDF Parsing | pdf-parse |
 | Styling | CSS Modules + Custom Properties |

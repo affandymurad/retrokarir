@@ -72,8 +72,8 @@ export default function ResultPage({ result, meta, onBack }) {
         {/* 1 — Penjelasan Sederhana */}
         {result.ringkasanAwam && (
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>💬 Penjelasan Sederhana</h2>
-            <p className={styles.awamIntro}>Versi ringkas dalam bahasa sehari-hari — cocok dibagikan ke keluarga atau teman.</p>
+            <h2 className={styles.sectionTitle}>💬 Ringkasan Singkat</h2>
+            <p className={styles.awamIntro}>Ringkasan dalam bahasa sehari-hari.</p>
             <div className={styles.awamCard}>
               {[
                 { key:'situasiSekarang',   label:'Posisi kamu saat ini',          icon:'📍', color:'#3b82f6' },
@@ -100,8 +100,8 @@ export default function ResultPage({ result, meta, onBack }) {
         {/* 2e — Pemetaan Kompetensi */}
         {result.pemetaanKompetensi && (
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>📊 Pemetaan Kompetensi</h2>
-            <p className={styles.objectiveHint}>Berdasarkan 4 pilar Global Skills Taxonomy (WEF).</p>
+            <h2 className={styles.sectionTitle}>📊 Skor Kemampuan</h2>
+            <p className={styles.objectiveHint}>Skor 0–100 untuk 4 kelompok kemampuan.</p>
             <div className={styles.pillarGrid}>
               {Object.entries(PILLAR_LABELS).map(([key, { label, labelId, desc, icon }]) => {
                 const d = result.pemetaanKompetensi[key];
@@ -137,8 +137,8 @@ export default function ResultPage({ result, meta, onBack }) {
         {/* 2f — Analisis Risiko */}
         {result.analisisRisiko && (
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>⚠️ Analisis Risiko Karier</h2>
-            <p className={styles.objectiveHint}>Persentase di bawah mengukur seberapa besar kemungkinan tugas-tugas di pekerjaanmu tergantikan otomasi/AI dalam beberapa tahun ke depan — bukan peluang kehilangan pekerjaan sekarang juga.</p>
+            <h2 className={styles.sectionTitle}>⚠️ Risiko Tergantikan AI</h2>
+            <p className={styles.objectiveHint}>Seberapa besar tugas pekerjaanmu bisa diganti otomasi/AI beberapa tahun ke depan.</p>
             <div className={styles.riskCard}>
               <div className={styles.riskTop}>
                 <div className={styles.riskLevelWrap}>
@@ -175,9 +175,9 @@ export default function ResultPage({ result, meta, onBack }) {
         {/* 2g — Prakiraan Pekerjaan Permintaan Tinggi */}
         {Array.isArray(result.prakiraanPekerjaan?.posisiPermintaanTinggi) && result.prakiraanPekerjaan.posisiPermintaanTinggi.length > 0 && (
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>📈 Prakiraan Pekerjaan Permintaan Tinggi</h2>
+            <h2 className={styles.sectionTitle}>📈 Pekerjaan yang Makin Dicari</h2>
             <p className={styles.objectiveHint}>
-              Posisi yang permintaannya diproyeksikan naik dalam 2–3 tahun ke depan, relevan dengan profil dan bidang kamu.
+              Posisi yang diperkirakan makin dicari dalam 2–3 tahun.
             </p>
             <div className={styles.forecastPills}>
               {result.prakiraanPekerjaan.posisiPermintaanTinggi.map((item, i) => (
@@ -202,9 +202,9 @@ export default function ResultPage({ result, meta, onBack }) {
         {/* 3 — Kata Kunci Job Seeker */}
         {result.kataKunciJobSeeker && (
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>🔍 Kata Kunci untuk LinkedIn & Job Portal</h2>
+            <h2 className={styles.sectionTitle}>🔍 Kata Kunci CV</h2>
             <p className={styles.kataKunciHint}>
-              Tempel kata kunci ini ke headline LinkedIn, deskripsi Jobstreet/Glints, atau ringkasan CV kamu agar lebih mudah ditemukan recruiter. Klik untuk menyalin.
+              Pakai di LinkedIn atau CV agar mudah ditemukan recruiter. Ketuk untuk menyalin.
             </p>
             <div className={styles.kataKunciGroups}>
               {[
@@ -274,7 +274,7 @@ export default function ResultPage({ result, meta, onBack }) {
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>📝 Saran Perbaikan CV</h2>
             <p className={styles.objectiveHint}>
-              Saran ini diarahkan agar CV lebih mudah dibaca recruiter dan lebih kuat untuk target role berikutnya.
+              Perbaikan agar CV lebih menarik bagi recruiter.
             </p>
 
             <div className={styles.cvAdviceList}>
@@ -302,9 +302,9 @@ export default function ResultPage({ result, meta, onBack }) {
         {/* 9 — Profil Kota */}
         {result.marketValue && Object.keys(result.marketValue).length > 1 && (
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>🏙️ Profil Kota & Lokasi Kerja</h2>
+            <h2 className={styles.sectionTitle}>🏙️ Lokasi Kerja</h2>
             <p className={styles.objectiveHint}>
-              Gambaran biaya hidup, pajak, karakter industri, budaya kerja, dan tingkat kompetisi talent di lokasi target — konteks tambahan berbasis pengetahuan umum, bukan data survei pasti atau indeks resmi pihak ketiga.
+              Gambaran umum lokasi target (bukan data resmi).
             </p>
             <div className={styles.marketCard}>
               {Object.entries(result.marketValue)
@@ -340,7 +340,7 @@ export default function ResultPage({ result, meta, onBack }) {
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>⚡ Mulai Minggu Ini</h2>
             <p className={styles.objectiveHint}>
-              Tiga langkah kecil yang bisa kamu lakukan sekarang — tanpa harus menunggu kondisi sempurna.
+              Tiga langkah kecil yang bisa langsung dilakukan.
             </p>
             <div className={styles.quickWinsList}>
               {result.quickWins.map((item, i) => (
@@ -362,13 +362,13 @@ export default function ResultPage({ result, meta, onBack }) {
           <div>
             <span className={styles.privacyTitle}>Catatan Privasi</span>
             <span className={styles.privacyText}>
-              Data CV dan informasi pribadi Anda <strong>tidak disimpan</strong> di server kami. Semua pemrosesan bersifat sementara — teks CV hanya diteruskan ke API Google Gemini untuk analisis, lalu langsung dibuang setelah laporan selesai.
+              Data CV kamu <strong>tidak disimpan</strong>. Teks hanya diproses sementara untuk analisis, lalu dibuang.
             </span>
           </div>
         </div>
 
         <div className={styles.footer}>
-          Dibuat oleh Retrokarir · AI Career Intelligence & Skill Gap Analysis · {new Date().toLocaleDateString('id-ID',{year:'numeric',month:'long',day:'numeric'})} · oleh{' '}
+          Retrokarir · {new Date().toLocaleDateString('id-ID',{year:'numeric',month:'long',day:'numeric'})} · oleh{' '}
           <a href="https://affandymurad.github.io/" target="_blank" rel="noopener noreferrer"
             style={{color:'var(--accent)',textDecoration:'none',fontWeight:600}}>Affandy Murad</a> @ 2026
         </div>

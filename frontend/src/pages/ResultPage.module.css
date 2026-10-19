@@ -1655,3 +1655,18 @@ a.coursePill:hover {
 .criskSolution { display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border); }
 .criskSolutionNum { width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px; }
 .criskSolution p { font-size:.88rem;color:var(--text-secondary);line-height:1.65;margin:0; }
+/* ── Ringkas & nyaman di smartphone ── */
+.sectionTitle { font-size: 1.15rem; margin-bottom: 12px; }
+.section { margin-bottom: 28px; }
+.objectiveHint, .kataKunciHint { font-size: 0.85rem; font-style: normal; }
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+  .reportHeader { padding: 28px 0 20px; margin-bottom: 24px; }
+  .reportHeader h1 { font-size: 1.5rem; letter-spacing: -0.5px; }
+  .pillarGrid { grid-template-columns: 1fr; gap: 12px; }
+  .pillarLabelEn, .pillarDesc { display: none; }
+  .backBtn, .downloadBtn { font-size: 0.8rem; padding: 8px 12px; }
+  .metaLine { flex-wrap: wrap; }
+  .awamRow { padding: 14px; }
+  .page { padding-bottom: 48px; }
+}

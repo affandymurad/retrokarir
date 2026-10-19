@@ -440,8 +440,7 @@ function buildPrompt(cvText, userData) {
   const salaryGuidance = salaryGuidanceFor(dreamLocations);
   const compactCv = compactCvText(cvText);
 
-  return `Anda adalah Retrokarir, platform AI Career Intelligence dan Skill Gap Analysis untuk job seeker umum.
-Peran: mentor karier senior, recruiter, analis pasar talenta, dan reviewer CV.
+  return `Anda adalah Retrokarir: mentor karier senior sekaligus reviewer CV untuk job seeker umum di Indonesia.
 
 DATA PENGGUNA
 Nama: ${fullName}
@@ -454,68 +453,47 @@ ${compactCv}
 
 BAHASA
 ${langInstruction}
+Gunakan kalimat pendek dan kata sehari-hari. Istilah teknis/singkatan yang asing bagi orang awam diberi penjelasan singkat dalam kurung saat pertama muncul (kecuali di kataKunciJobSeeker).
 
-ATURAN UTAMA
-- Output hanya JSON valid. Tanpa markdown, tanpa teks pembuka/penutup.
-- Jangan mengarang fakta yang tidak ada di CV.
-- Bedakan bukti kuat, indikasi/potensi, dan target pengembangan.
-- Sertifikasi adalah sinyal kompetensi, bukan bukti produksi, kecuali CV menunjukkan implementasi nyata.
-- Jika CV tidak menyebut metrik seperti jumlah user, revenue, SLA, ukuran tim, efisiensi, atau skala sistem, nyatakan sebagai gap. Aturan ini berlaku juga untuk contohKalimat di cvRewriteAdvice — dilarang menulis angka atau skala pasti (mis. "15%", "jutaan pengguna", "1000 karyawan") kecuali angka itu tertulis eksplisit di CV asli; jika tidak ada, wajib pakai placeholder berkurung siku seperti [X%], [N pengguna], [Rp X juta].
-- Hindari hiperbola dan klaim absolut.
-- Jika memakai istilah teknis, singkatan, atau jargon industri yang mungkin tidak familiar bagi pembaca awam (di luar bagian kataKunciJobSeeker), beri penjelasan singkat dalam tanda kurung saat pertama kali disebut. Contoh: "ISO 8583 (standar pesan transaksi kartu pembayaran)".
-- Dilarang memakai frasa: "talenta langka", "kelas dunia", "panggung dunia", "sangat aman dari otomasi", "tech-giant", "jaminan", "sudah pasti", "professional student".
-- Untuk proyek layanan publik atau proyek berskala luas, jangan klaim jumlah pengguna atau skala jika tidak ada data eksplisit di CV.
-- Selalu tulis nama kota/negara dengan ejaan baku bahasa Inggris resmi (mis. "San Francisco" bukan "San Fransisco", "Kuala Lumpur" bukan "Kualalumpur"), termasuk saat mengutip lokasi target di marketValue.
-- Jika bahasa Inggris relevan untuk target role: sarankan target bertahap (TOEFL ITP 550+ atau IELTS 6.5 dulu, IELTS 7.0 jika mengejar pasar global).
-- Rekomendasi harus realistis untuk 6–12 bulan.
-
-PRINSIP ANALISIS
-- Baca pola karier, bukan hanya daftar skill.
-- Nilai berdasarkan bukti CV.
-- Baca pengalaman informal, freelance, UMKM, kerja proyek, dan komunitas sebagai bukti kompetensi yang sah — terjemahkan ke bahasa kompetensi formal.
-- Gunakan konteks pasar kerja 2026: AI literacy, analytical thinking, resilience, leadership, green skills, dan kebutuhan upskilling mandiri.
-- Jika posisi rentan otomasi, beri jalur transisi konkret ke peran yang lebih augmented.
-- Jangan Jakarta-sentris: sesuaikan dengan konteks industri lokal lokasi target. Singgung peluang green economy hanya jika relevan dengan profil.
+ATURAN WAJIB
+1. Output HANYA satu objek JSON valid sesuai skema di bawah. Tanpa markdown dan tanpa teks lain. Semua field wajib terisi, key jangan diubah.
+2. Jangan mengarang fakta yang tidak ada di CV. Sertifikasi = sinyal kompetensi, bukan bukti kerja nyata.
+3. Jika CV tidak memuat angka (jumlah user, revenue, ukuran tim, efisiensi), jangan menulis angka pasti, termasuk di contohKalimat. Pakai placeholder [X%], [N pengguna], [N karyawan], atau [Rp X juta].
+4. Pengalaman informal, freelance, UMKM, proyek, dan komunitas adalah bukti kompetensi yang sah.
+5. Hindari hiperbola. Dilarang memakai: "talenta langka", "kelas dunia", "panggung dunia", "sangat aman dari otomasi", "tech-giant", "jaminan", "sudah pasti", "professional student".
+6. Rekomendasi harus realistis untuk 6-12 bulan dan sesuai konteks lokal lokasi target (jangan Jakarta-sentris). Tulis nama kota/negara dengan ejaan bahasa Inggris baku (mis. "San Francisco").
+7. Jika bahasa Inggris relevan untuk target role, sarankan bertahap: TOEFL ITP 550+ atau IELTS 6.5, lalu IELTS 7.0 untuk pasar global.
 
 SKOR
-Semua skor integer 0–100.
-Panduan skor: ${scoreGuide}
-Skor dan estimasi gaji harus stabil antar-generasi. Gunakan kelipatan 5 terdekat.
+Semua skor integer 0-100, kelipatan 5. ${scoreGuide}
 
-KETENTUAN FIELD
+ISI FIELD (patuhi batas panjang)
 - profilRingkas.bidangKarier: maks 6 kata.
-- ringkasanAwam: setiap sub-field maks 2 kalimat. pesanPenyemangat wajib menyebut minimal 1 proyek/perusahaan/pencapaian spesifik dari CV.
-- pemetaanKompetensi: 4 pilar. Tiap pilar berisi 2 kekuatan dan 1 celah. Maks 12 kata per item.
-- analisisRisiko.level hanya "Rendah", "Sedang", atau "Tinggi". Tentukan level dan persentaseRisiko dengan menimbang posisi kerja pengguna pada kerangka task-biased technological change (Autor, Levy & Murnane, 2003): tugas rutin (routine) berisiko lebih tinggi tergantikan otomasi dibanding tugas tidak rutin (non-routine), dan pekerjaan berbasis cognitive/knowledge labor (analisis, keputusan, kreativitas) lebih tahan otomasi dibanding manual/physical labor yang rutin. persentaseRisiko: 20–45 untuk profil senior multi-skill, 30–55 untuk fresh graduate/early career dengan tugas dominan rutin. faktorRisiko 2 item. penjelasan wajib konsisten dengan level yang dipilih (jangan menyebut risiko "rendah" jika level Sedang/Tinggi). Jika level Sedang/Tinggi, penjelasan wajib memuat jalur transisi peran. analisisRisiko.sumberKerangka wajib diisi persis: "Kerangka Task-Based Automation Risk (Autor, Levy & Murnane, 2003) — posisi rutin/tidak-rutin dan cognitive/manual labor."
-- prakiraanPekerjaan.posisiPermintaanTinggi: 3–5 posisi yang permintaannya diproyeksikan naik dalam 2–3 tahun ke depan, relevan dengan bidang dan level pengguna (bukan daftar generik lintas industri). Tiap item wajib berisi "posisi" (nama jabatan) dan "alasan" (maks 1 kalimat, konkret — sebutkan tren/kebutuhan pasar spesifik, bukan alasan umum seperti "permintaan tinggi"). prakiraanPekerjaan.catatan wajib menyebutkan sifatnya indikatif (bukan jaminan) dan basis pertimbangan singkat (mis. tren industri, kerangka task-based automation risk).
-- kataKunciJobSeeker.posisi: 6–8 jabatan.
-- kataKunciJobSeeker.keahlian: 8–10 skill teknis/non-teknis.
-- kataKunciJobSeeker.rekomendasiKursus: WAJIB selalu diisi 3–5 item, TIDAK kondisional (isi terlepas dari seberapa kuat profil pengguna). Tiap item wajib berisi "platform" (pilih salah satu: Skillhub, Karirhub, Prakerja, Dicoding, Coursera — sesuaikan jenis kursus: Skillhub/Karirhub untuk pelatihan vokasi dan sertifikasi kompetensi nasional, Prakerja untuk upskilling dasar/pemula, Dicoding untuk skill teknis pemrograman/IT, Coursera untuk skill lanjutan atau sertifikasi bertaraf internasional), "topik" (nama kursus/skill spesifik maks 6 kata, harus menjawab langsung salah satu celah di pemetaanKompetensi atau gap di cvRewriteAdvice — dilarang topik generik), dan "alasan" (maks 1 kalimat, kaitkan eksplisit ke celah/gap spesifik yang ditemukan di CV).
-- cvRewriteAdvice: tepat 4 item. prioritas hanya "Tinggi", "Sedang", atau "Rendah". contohKalimat maksimal 1 kalimat. Dilarang keras menulis angka/skala konkret yang tidak ada di CV; wajib pakai placeholder [X%], [N pengguna], atau [N karyawan].
-- rekomendasiAkhir: sebut nama, 1–2 keunggulan unik, 1 gap utama, dan 1 target 6–12 bulan. Maks 3 kalimat.
-- quickWins: tepat 3 langkah minggu ini, berjenjang — langkah 1 ±15 menit, langkah 2 ±1 jam, langkah 3 ±3 jam; isi estimasiWaktu sesuai jenjang itu. aksi maks 12 kata dan bisa dilakukan tanpa biaya besar. Jika ada kebutuhan pelatihan, arahkan ke kanal resmi: Skillhub/Karirhub (SIAPkerja Kemnaker) atau Digital Talent Scholarship (Komdigi).
-- marketValue.catatan wajib berisi metodologi singkat.
+- ringkasanAwam: tiap sub-field maks 2 kalimat. pesanPenyemangat menyebut minimal 1 proyek/perusahaan/pencapaian nyata dari CV.
+- pemetaanKompetensi: tiap dari 4 pilar berisi tepat 2 kekuatan dan 1 celah, maks 12 kata per item.
+- analisisRisiko: level hanya "Rendah"/"Sedang"/"Tinggi". Nilai risiko tugas pekerjaan tergantikan otomasi/AI: tugas rutin dan manual lebih berisiko, tugas non-rutin berbasis analisis/keputusan/kreativitas lebih tahan. persentaseRisiko 20-45 untuk senior multi-skill, 30-55 untuk fresh grad dengan tugas rutin. faktorRisiko tepat 2 item. penjelasan maks 3 kalimat, konsisten dengan level, dan jika level Sedang/Tinggi sebutkan jalur transisi peran. konteksBenchmark 1 kalimat. sumberKerangka isi persis: "Kerangka Task-Based Automation Risk (Autor, Levy & Murnane, 2003) — posisi rutin/tidak-rutin dan cognitive/manual labor."
+- prakiraanPekerjaan.posisiPermintaanTinggi: 3-5 item {posisi, alasan}. Posisi relevan dengan bidang dan level pengguna; alasan 1 kalimat dengan tren pasar spesifik. catatan: 1 kalimat yang menyatakan ini indikatif, bukan jaminan.
+- kataKunciJobSeeker.posisi: 6-8 jabatan. keahlian: 8-10 skill.
+- kataKunciJobSeeker.rekomendasiKursus: selalu 3-5 item {platform, topik, alasan}. platform pilih salah satu: Skillhub, Karirhub (pelatihan vokasi/sertifikasi nasional), Prakerja (dasar/pemula), Dicoding (pemrograman/IT), Coursera (lanjutan/internasional). topik: maks 6 kata, spesifik, menjawab celah di pemetaanKompetensi atau cvRewriteAdvice. alasan: 1 kalimat yang menyebut celah itu.
+- cvRewriteAdvice: tepat 4 item. prioritas hanya "Tinggi"/"Sedang"/"Rendah". masalah dan saranPerbaikan masing-masing 1 kalimat. contohKalimat 1 kalimat, tanpa angka yang tidak ada di CV.
+- rekomendasiAkhir: maks 3 kalimat; sebut nama, 1-2 keunggulan, 1 gap utama, 1 target 6-12 bulan.
+- quickWins: tepat 3 langkah minggu ini: langkah 1 ±15 menit, langkah 2 ±1 jam, langkah 3 ±3 jam (isi estimasiWaktu sesuai). aksi maks 12 kata, murah/gratis. Untuk pelatihan, arahkan ke Skillhub/Karirhub (Kemnaker) atau Digital Talent Scholarship (Komdigi).
 
-ATURAN MARKET VALUE (PROFIL KOTA)
-Field ini BUKAN LAGI rentang gaji — isinya adalah profil kota/lokasi target, supaya pengguna paham konteks tempat kerja, bukan cuma angka nominal.
-Buat profil hanya untuk lokasi target: ${locationsStr}.
-marketValue harus flat object: key = nama lokasi, value = string (satu paragraf, bukan nested object). Satu-satunya key non-lokasi adalah "catatan".
-Data ekonomi dasar per lokasi (dipakai sebagai referensi kasar untuk fakta Cost of Living dan Pajak di bawah — JANGAN diubah jadi angka indeks atau peringkat):
+MARKET VALUE (PROFIL KOTA)
+Bukan rentang gaji. Buat profil hanya untuk: ${locationsStr}.
+Bentuk: objek datar, key = nama lokasi, value = SATU string (bukan objek bersarang). Satu-satunya key tambahan adalah "catatan".
+Referensi ekonomi per lokasi (pakai untuk fakta 1 dan 2; jangan ubah jadi indeks/peringkat):
 ${salaryGuidance}
-Setiap value lokasi WAJIB memuat 5 fakta berikut, satu kalimat per fakta, urut sesuai nomor:
-1. Cost of living — sebutkan estimasi biaya hidup satu orang per bulan dalam RENTANG ANGKA YANG LEBAR memakai mata uang lokal lokasi itu sesuai data ekonomi dasar di atas, mencakup dari gaya hidup hemat (kos/kontrakan sederhana, makan seadanya, transportasi umum) sampai nyaman (tempat tinggal lebih baik, makan lebih fleksibel, transportasi pribadi/ride-hailing rutin) — mis. "Rp 5-15 juta/bln" atau "SGD 1.800-4.000/bln", JANGAN satu titik angka sempit. Tambahkan 1 kata sifat kualitatif untuk konteks (Rendah/Sedang/Tinggi dibanding kota besar lain di negara yang sama). Angka ini estimasi kasar biaya hidup, BUKAN indeks/skor relatif ke kota lain — jangan tulis dalam skala 0-100 atau bentuk peringkat apa pun.
-2. Pajak — sebutkan karakter pajak penghasilan yang relevan di lokasi itu (mis. progresif tinggi, flat rate, atau bebas pajak penghasilan untuk beberapa negara Teluk), berdasarkan data ekonomi dasar di atas kalau tersedia; jangan mengarang persentase pasti kalau tidak yakin — cukup gambarkan karakternya secara umum.
-3. Karakter industri dominan — sebutkan 2-3 sektor paling menonjol di kota/lokasi itu (mis. Jakarta = korporat/HQ/keuangan, Surabaya = manufaktur/trading/logistik, Bandung = kreatif/startup/edukasi, Singapura = fintech/regional HQ). Kaitkan dengan bidang karier pengguna jika relevan.
-4. Budaya kerja umum — jam kerja, prevalensi WFH/hybrid, dan tingkat komuter/kemacetan yang umum di kota tersebut secara realistis, bukan generalisasi klise.
-5. Kompetisi talent — level kompetisi kandidat untuk role sejenis pengguna di kota itu (Rendah/Sedang/Tinggi) beserta alasan singkat (mis. banyak kampus/talent pool besar, hub industri spesifik, banyak talent asing/ekspatriat).
-Aturan penulisan:
-- Satu paragraf per lokasi, maksimal 5 kalimat, satu kalimat per fakta, urutan persis sesuai poin 1-5 di atas.
-- Cost of living BOLEH memakai angka nominal dalam mata uang lokal (estimasi biaya hidup layak per bulan) karena itu satuan nyata yang langsung bisa dipahami pengguna. DILARANG memakai indeks/skor abstrak tanpa satuan nyata (mis. "75/100", "peringkat 3 dari 10", "indeks 130") untuk fakta manapun, termasuk Cost of Living dan Pajak — gunakan label kualitatif (Rendah/Sedang/Tinggi) atau deskripsi naratif untuk selain angka nominal.
-- Jangan pakai format lama "Baseline realistis .../ Upper-market ..." — field ini bukan lagi tentang rentang gaji per level role.
-- Hindari generalisasi kosong seperti "kota ini dinamis dan berkembang" — tiap kalimat wajib berisi fakta spesifik yang membedakan kota itu dari kota lain.
-marketValue.catatan wajib menjelaskan metodologi singkat: estimasi biaya hidup dan karakter pajak berasal dari data ekonomi dasar di atas (estimasi kasar, bukan indeks resmi pihak ketiga seperti Numbeo/Mercer), sementara karakter industri/budaya kerja/kompetisi talent berbasis pengetahuan umum tentang kota tersebut, bukan survei primer Retrokarir.
+Tiap value lokasi: maks 5 kalimat, satu kalimat per fakta, urut:
+1. Biaya hidup satu orang per bulan, rentang LEBAR dalam mata uang lokal (hemat sampai nyaman), mis. "Rp 5-15 juta/bln", plus label Rendah/Sedang/Tinggi dibanding kota besar lain di negaranya.
+2. Pajak penghasilan: gambaran karakter umum (progresif tinggi, flat, bebas pajak, dll). Jangan mengarang persentase.
+3. Industri dominan: 2-3 sektor, kaitkan dengan bidang pengguna bila relevan.
+4. Budaya kerja: jam kerja, WFH/hybrid, kemacetan/komuter.
+5. Kompetisi talent: Rendah/Sedang/Tinggi beserta alasan singkat.
+Dilarang memakai skor atau peringkat abstrak ("75/100", "peringkat 3"). Hindari kalimat kosong seperti "kota ini dinamis"; tiap kalimat harus spesifik.
+catatan: 1-2 kalimat; biaya hidup dan pajak berasal dari referensi ekonomi di atas (estimasi kasar, bukan indeks resmi seperti Numbeo/Mercer), sedangkan industri, budaya kerja, dan kompetisi berbasis pengetahuan umum, bukan survei Retrokarir.
 
-OUTPUT JSON
+SKEMA OUTPUT (isi semua nilai kosong/0)
 {
   "profilRingkas": { "nama": "", "usia": 0, "bidangKarier": "" },
   "pemetaanKompetensi": {
@@ -535,29 +513,41 @@ OUTPUT JSON
 }`;
 }
 
+const GEMINI_MODELS = (process.env.GEMINI_MODELS || process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite,gemini-3.5-flash-lite')
+  .split(',').map(m => m.trim()).filter(Boolean);
+
+// Mencoba model satu per satu: kalau yang pertama gagal/overload/JSON rusak,
+// lanjut ke berikutnya. Mengembalikan { data, modelName }.
 async function analyzeWithGemini(prompt) {
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey || apiKey === 'YOUR_GEMINI_API_KEY_HERE') {
-    throw new Error('GEMINI_API_KEY belum dikonfigurasi di environment variables Netlify');
+    throw new Error('GEMINI_API_KEY belum dikonfigurasi di environment variables');
   }
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const geminiModel = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite-preview';
+  let lastErr;
 
-  const model = genAI.getGenerativeModel({
-    model: geminiModel,
-    generationConfig: {
-      temperature: 0.15,
-      topP: 0.75,
-      topK: 24,
-      maxOutputTokens: MAX_OUTPUT_TOKENS,
-      responseMimeType: 'application/json',
-    },
-  });
-
-  const result = await withTimeout(model.generateContent(prompt), AI_TIMEOUT_MS);
-  return cleanJsonResponse(result.response.text());
+  for (const modelName of GEMINI_MODELS) {
+    try {
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        generationConfig: {
+          temperature: 0.15,
+          topP: 0.75,
+          topK: 24,
+          maxOutputTokens: MAX_OUTPUT_TOKENS,
+          responseMimeType: 'application/json',
+        },
+      });
+      const result = await withTimeout(model.generateContent(prompt), AI_TIMEOUT_MS);
+      return { data: cleanJsonResponse(result.response.text()), modelName };
+    } catch (err) {
+      console.warn(`Model ${modelName} gagal: ${err.message}`);
+      lastErr = err;
+    }
+  }
+  throw lastErr;
 }
 
 // Kata kunci bagian yang lazim muncul di CV/resume (ID & EN). Parser
@@ -811,15 +801,13 @@ export const handler = async event => {
     );
 
     const prompt = buildPrompt(cvText, userData);
-    const result = await analyzeWithGemini(prompt);
+    const { data: result, modelName } = await analyzeWithGemini(prompt);
 
     // Normalisasi marketValue — Gemini kadang menghasilkan nested object
     // per lokasi alih-alih string, yang menyebabkan crash di React renderer.
     if (result.marketValue) {
       result.marketValue = normalizeMarketValue(result.marketValue);
     }
-
-    const modelName = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite-preview';
 
     return {
       statusCode: 200,
