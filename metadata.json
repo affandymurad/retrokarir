@@ -1,0 +1,6 @@
+{
+  "name": "Retrokarir",
+  "description": "Aplikasi web satu file untuk menyaring, mencari, dan memeriksa bukti PDF resmi formasi serta persyaratan CPNS Tahun Anggaran 2026 di 23 instansi pusat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

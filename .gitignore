@@ -1,8 +1,11 @@
-# retrokarir/.gitignore
-.env
-.env.local
-*.env
 node_modules/
-frontend/node_modules/
-frontend/dist/
-.netlify/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# backup lokal data formasi
+public/data/formasi-full-bak.json

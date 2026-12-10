@@ -4,6 +4,10 @@ import cors from 'cors';
 import multer from 'multer';
 import pdfParse from 'pdf-parse/lib/pdf-parse.js';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { looksLikeCv as looksLikeCvShared, compactCvText as compactCvTextShared, parsePdfQuietly as parsePdfQuietlyShared } from './pdfUtils.js';
+import { getFormasiData } from './formasiData.js';
+import { computeAge, preselectCandidates, detectJenjang, detectJurusanTokens, detectFacts, pickResults } from './matching.js';
+import { scoreCandidatesWithGemini } from './geminiMatching.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -606,50 +610,61 @@ app.post('/api/analyze', upload.single('cv'), async (req, res) => {
   res.setHeader('X-Data-Policy', 'no-storage');
 
   try {
-    if (!req.file) {
-      return res.status(400).json({ error: 'File PDF wajib diunggah' });
-    }
+    // Teks CV bisa dikirim langsung dari frontend (hasil ekstraksi bagian Experience & Education);
+    // bila ada, tidak perlu mengunggah/parse PDF lagi.
+    const clientText = typeof req.body.cvText === 'string' ? req.body.cvText.trim() : '';
+    let cvText;
+    if (clientText) {
+      cvText = compactCvTextShared(clientText);
+      if (!cvText || cvText.trim().length < 50) {
+        return res.status(400).json({ error: 'Teks CV terlalu singkat. Pastikan bagian Experience/Education terbaca.', code: 'CV_TEXT_TOO_SHORT' });
+      }
+    } else {
+      if (!req.file) {
+        return res.status(400).json({ error: 'File PDF wajib diunggah' });
+      }
 
-    // Content-Type dari client (dicek fileFilter multer) gampang dipalsukan;
-    // pastikan byte awal file memang signature PDF asli sebelum diparse.
-    if (req.file.buffer.subarray(0, 5).toString('latin1') !== '%PDF-') {
-      return res.status(400).json({
-        error: 'File yang diunggah bukan PDF yang valid. Pastikan Anda mengunggah CV dalam format PDF asli.',
-        code: 'NOT_A_PDF',
-      });
-    }
+      // Content-Type dari client (dicek fileFilter multer) gampang dipalsukan;
+      // pastikan byte awal file memang signature PDF asli sebelum diparse.
+      if (req.file.buffer.subarray(0, 5).toString('latin1') !== '%PDF-') {
+        return res.status(400).json({
+          error: 'File yang diunggah bukan PDF yang valid. Pastikan Anda mengunggah CV dalam format PDF asli.',
+          code: 'NOT_A_PDF',
+        });
+      }
 
-    let pdfData;
-    try {
-      pdfData = await parsePdfQuietly(req.file.buffer);
-    } catch (parseErr) {
-      console.error('PDF parse error:', parseErr);
-      return res.status(400).json({
-        error: 'File PDF tidak dapat dibaca. Pastikan file tidak rusak dan bukan hasil scan/gambar tanpa teks.',
-        code: 'PDF_UNREADABLE',
-      });
-    }
+      let pdfData;
+      try {
+        pdfData = await parsePdfQuietly(req.file.buffer);
+      } catch (parseErr) {
+        console.error('PDF parse error:', parseErr);
+        return res.status(400).json({
+          error: 'File PDF tidak dapat dibaca. Pastikan file tidak rusak dan bukan hasil scan/gambar tanpa teks.',
+          code: 'PDF_UNREADABLE',
+        });
+      }
 
-    if (pdfData.numpages > MAX_PDF_PAGES) {
-      return res.status(400).json({
-        error: `PDF CV maksimal ${MAX_PDF_PAGES} halaman agar analisis tidak timeout di Netlify`,
-        code: 'PDF_TOO_MANY_PAGES',
-      });
-    }
+      if (pdfData.numpages > MAX_PDF_PAGES) {
+        return res.status(400).json({
+          error: `PDF CV maksimal ${MAX_PDF_PAGES} halaman agar analisis tidak timeout di Netlify`,
+          code: 'PDF_TOO_MANY_PAGES',
+        });
+      }
 
-    const cvText = compactCvText(pdfData.text);
+      const cvText = compactCvText(pdfData.text);
 
-    if (!cvText || cvText.trim().length < 50) {
-      return res.status(400).json({
-        error: 'Teks dalam PDF tidak dapat dibaca atau terlalu singkat',
-      });
-    }
+      if (!cvText || cvText.trim().length < 50) {
+        return res.status(400).json({
+          error: 'Teks dalam PDF tidak dapat dibaca atau terlalu singkat',
+        });
+      }
 
-    if (!looksLikeCv(cvText)) {
-      return res.status(400).json({
-        error: 'File yang diunggah sepertinya bukan CV/Resume. Pastikan dokumen berisi bagian seperti pengalaman kerja, pendidikan, dan kontak, lalu unggah ulang.',
-        code: 'NOT_A_CV',
-      });
+      if (!looksLikeCv(cvText)) {
+        return res.status(400).json({
+          error: 'File yang diunggah sepertinya bukan CV/Resume. Pastikan dokumen berisi bagian seperti pengalaman kerja, pendidikan, dan kontak, lalu unggah ulang.',
+          code: 'NOT_A_CV',
+        });
+      }
     }
 
     if (!req.body.userData) {
@@ -701,9 +716,111 @@ app.post('/api/analyze', upload.single('cv'), async (req, res) => {
   }
 });
 
+const MAX_PDF_PAGES_MATCHING = Number(process.env.MAX_PDF_PAGES_MATCHING || 6);
+const PRESELECT_LIMIT = Number(process.env.MATCHING_PRESELECT_LIMIT || 20);
+const MIN_SCORE = Number(process.env.MATCHING_MIN_SCORE || 40);
+const RESULT_LIMIT = Number(process.env.MATCHING_RESULT_LIMIT || 20);
+
+function normalizeMatchingProfile(raw) {
+  const p = raw || {};
+  if (!p.fullName || !p.birthDate || !p.domisili) {
+    throw new Error('userData wajib memuat fullName, birthDate, dan domisili');
+  }
+  return {
+    fullName: p.fullName,
+    birthDate: p.birthDate,
+    domisili: p.domisili,
+    bersediaNasional: !!p.bersediaNasional,
+    penyandangDisabilitas: !!p.penyandangDisabilitas,
+    cumLaude: !!p.cumLaude,
+    pernahMenikah: !!p.pernahMenikah,
+    sertifikatBahasa: !!p.sertifikatBahasa,
+  };
+}
+
+app.post('/api/match-formasi', upload.single('cv'), async (req, res) => {
+  res.setHeader('X-Data-Policy', 'no-storage');
+
+  try {
+    // Teks CV dikirim langsung dari frontend (hasil ekstraksi bagian Experience & Education);
+    // bila ada, tidak perlu mengunggah/parse PDF lagi.
+    const clientText = typeof req.body.cvText === 'string' ? req.body.cvText.trim() : '';
+    let cvText;
+    if (clientText) {
+      cvText = compactCvTextShared(clientText);
+      if (!cvText || cvText.trim().length < 50) {
+        return res.status(400).json({ error: 'Teks CV terlalu singkat. Pastikan bagian Experience/Education terbaca.', code: 'CV_TEXT_TOO_SHORT' });
+      }
+    } else {
+      if (!req.file) {
+        return res.status(400).json({ error: 'File PDF wajib diunggah' });
+      }
+      if (req.file.buffer.subarray(0, 5).toString('latin1') !== '%PDF-') {
+        return res.status(400).json({ error: 'File yang diunggah bukan PDF yang valid.', code: 'NOT_A_PDF' });
+      }
+
+      let pdfData;
+      try {
+        pdfData = await parsePdfQuietlyShared(req.file.buffer);
+      } catch (parseErr) {
+        console.error('PDF parse error:', parseErr);
+        return res.status(400).json({ error: 'File PDF tidak dapat dibaca. Pastikan file tidak rusak dan bukan hasil scan/gambar tanpa teks.', code: 'PDF_UNREADABLE' });
+      }
+
+      if (pdfData.numpages > MAX_PDF_PAGES_MATCHING) {
+        return res.status(400).json({ error: `PDF CV maksimal ${MAX_PDF_PAGES_MATCHING} halaman agar analisis tidak timeout`, code: 'PDF_TOO_MANY_PAGES' });
+      }
+
+      cvText = compactCvTextShared(pdfData.text);
+      if (!cvText || cvText.trim().length < 50) {
+        return res.status(400).json({ error: 'Teks dalam PDF tidak dapat dibaca atau terlalu singkat' });
+      }
+      if (!looksLikeCvShared(cvText)) {
+        return res.status(400).json({ error: 'File yang diunggah sepertinya bukan CV/Resume.', code: 'NOT_A_CV' });
+      }
+    }
+
+    if (!req.body.userData) {
+      return res.status(400).json({ error: 'userData wajib diisi' });
+    }
+    const profile = normalizeMatchingProfile(
+      typeof req.body.userData === 'string' ? JSON.parse(req.body.userData) : req.body.userData
+    );
+    const age = computeAge(profile.birthDate);
+
+    const formasiList = await getFormasiData();
+    const candidates = preselectCandidates(
+      formasiList,
+      { age, domisili: profile.domisili, bersediaNasional: profile.bersediaNasional, cvText, disabilitas: profile.penyandangDisabilitas, cumLaude: profile.cumLaude, pernahMenikah: profile.pernahMenikah, sertifikatBahasa: profile.sertifikatBahasa },
+      PRESELECT_LIMIT
+    );
+
+    if (candidates.length === 0) {
+      return res.json({ success: true, age, data: [], note: 'Tidak ada formasi yang memenuhi syarat usia pelamar di dataset saat ini.' });
+    }
+
+    const { data: scored, modelName } = await scoreCandidatesWithGemini(cvText, candidates, req.get('x-gemini-key')?.trim());
+    console.log('[matching] skor:', scored.map(r => `${r.formasi.jabatan.slice(0, 30)}=${r.skor.pengalaman}/${r.skor.keahlian}/${r.skor.akhir}`).join(' | '));
+    return res.json({ success: true, age, ...pickResults(scored, MIN_SCORE, RESULT_LIMIT), model: modelName, jenjangTerdeteksi: detectJenjang(cvText), fakta: detectFacts(cvText, { domisili: profile.domisili, disabilitas: profile.penyandangDisabilitas, cumLaude: profile.cumLaude, pernahMenikah: profile.pernahMenikah, sertifikatBahasa: profile.sertifikatBahasa }), jurusanTerdeteksi: [...detectJurusanTokens(cvText)].slice(0, 12) });
+  } catch (err) {
+    console.error('Error:', err);
+    const raw = err.message || 'Terjadi kesalahan server';
+    const isTimeout = raw.toLowerCase().includes('timeout') || raw.toLowerCase().includes('terlalu lama');
+
+    if (isTimeout) {
+      return res.status(504).json({ error: 'Pencocokan terlalu lama diproses. Ulangi beberapa saat lagi.', code: 'AI_TIMEOUT' });
+    }
+
+    const clean = raw.split('\n')[0].trim().replace(/\s+/g, ' ');
+    const friendly = clean.length > 200 ? `${clean.slice(0, 200)}...` : clean;
+    return res.status(500).json({ error: friendly });
+  }
+});
+
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
+    geminiModel: GEMINI_MODELS.join(','),
     geminiConfigured:
       !!process.env.GEMINI_API_KEY &&
       process.env.GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY_HERE',

@@ -1,0 +1,154 @@
+{
+ "kemenkeu": {
+  "status": "parsed",
+  "jumlah_baris": 13,
+  "total_kuota": 1915,
+  "perbandingan_resmi": 1915,
+  "persen_dari_resmi": 100.0
+ },
+ "kemenham": {
+  "status": "parsed",
+  "jumlah_baris": 15,
+  "total_kuota": 1000,
+  "perbandingan_resmi": 1000,
+  "persen_dari_resmi": 100.0
+ },
+ "kemenkop": {
+  "status": "parsed",
+  "jumlah_baris": 33,
+  "total_kuota": 986,
+  "perbandingan_resmi": 986,
+  "persen_dari_resmi": 100.0
+ },
+ "kemdiktisaintek": {
+  "status": "parsed",
+  "jumlah_baris": 6677,
+  "total_kuota": 10244,
+  "perbandingan_resmi": 10456,
+  "persen_dari_resmi": 98.0
+ },
+ "kemenhut": {
+  "status": "parsed",
+  "jumlah_baris": 3250,
+  "total_kuota": 70000,
+  "perbandingan_resmi": 70000,
+  "persen_dari_resmi": 100.0
+ },
+ "bgn": {
+  "status": "parsed",
+  "jumlah_baris": 509,
+  "total_kuota": 1651,
+  "perbandingan_resmi": 1618,
+  "persen_dari_resmi": 102.0
+ },
+ "kemenag": {
+  "status": "parsed",
+  "jumlah_baris": 2319,
+  "total_kuota": 5840
+ },
+ "kemenkum": {
+  "status": "parsed",
+  "jumlah_baris": 45,
+  "total_kuota": 1297,
+  "perbandingan_resmi": 1297,
+  "persen_dari_resmi": 100.0
+ },
+ "kejaksaan": {
+  "status": "parsed",
+  "jumlah_baris": 17,
+  "total_kuota": 1530
+ },
+ "kemenimipas": {
+  "status": "parsed",
+  "jumlah_baris": 81,
+  "total_kuota": 10192,
+  "perbandingan_resmi": 10629,
+  "persen_dari_resmi": 95.9
+ },
+ "kkp": {
+  "status": "parsed",
+  "jumlah_baris": 29,
+  "total_kuota": 861
+ },
+ "bpk": {
+  "status": "parsed",
+  "jumlah_baris": 234,
+  "total_kuota": 952,
+  "perbandingan_resmi": 952,
+  "persen_dari_resmi": 100.0
+ },
+ "bps": {
+  "status": "parsed",
+  "jumlah_baris": 6,
+  "total_kuota": 7285,
+  "perbandingan_resmi": 7285,
+  "persen_dari_resmi": 100.0
+ },
+ "kemendikdasmen": {
+  "status": "parsed",
+  "jumlah_baris": 1229,
+  "total_kuota": 3187,
+  "perbandingan_resmi": 3187,
+  "persen_dari_resmi": 100.0
+ },
+ "bkkbn": {
+  "status": "parsed",
+  "jumlah_baris": 173,
+  "total_kuota": 1049,
+  "perbandingan_resmi": 1049,
+  "persen_dari_resmi": 100.0
+ },
+ "mahkamahagung": {
+  "status": "parsed",
+  "jumlah_baris": 22,
+  "total_kuota": 4430,
+  "perbandingan_resmi": 4430,
+  "persen_dari_resmi": 100.0
+ },
+ "polri": {
+  "status": "parsed",
+  "jumlah_baris": 597,
+  "total_kuota": 742,
+  "catatan": "Total resmi tidak dinyatakan dalam dokumen; 742 formasi adalah yang berhasil diparsing dari ~600 baris tabel lampiran A (CPNS/PNS di lingkungan Polri, bukan rekrutmen Bintara/Akpol)."
+ },
+ "bin": {
+  "status": "parsed",
+  "jumlah_baris": 202,
+  "total_kuota": 300,
+  "sumber": "sscasn.bkn.go.id (portal resmi BKN, bukan PDF - PDF lampiran BIN rusak/OCR)"
+ },
+ "bssn": {
+  "status": "belum_dikerjakan",
+  "jumlah_baris": 0,
+  "total_kuota": 0,
+  "catatan": "Struktur tabel sudah diidentifikasi tapi parser belum diselesaikan/divalidasi."
+ },
+ "kemenkes": {
+  "status": "parsed",
+  "jumlah_baris": 9922,
+  "total_kuota": 12612,
+  "perbandingan_resmi": 12612,
+  "persen_dari_resmi": 100.0,
+  "sumber": "casn.kemkes.go.id (scrape web, bukan PDF)"
+ },
+ "kementan": {
+  "status": "parsed",
+  "jumlah_baris": 1013,
+  "total_kuota": 2364,
+  "perbandingan_resmi": 2364,
+  "persen_dari_resmi": 100.0,
+  "sumber": "casn.pertanian.go.id (scrape web, bukan PDF)"
+ },
+ "bpkp": {
+  "status": "parsed",
+  "jumlah_baris": 554,
+  "total_kuota": 2007,
+  "perbandingan_resmi": 2007,
+  "persen_dari_resmi": 100.0
+ },
+ "kemenlu": {
+  "status": "parsed",
+  "jumlah_baris": 24,
+  "total_kuota": 285
+ }
+}

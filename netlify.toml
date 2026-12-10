@@ -1,27 +1,35 @@
 [build]
-  base      = "frontend"
-  command   = "cd .. && npm install && cd frontend && npm run build"
+  command   = "npm install && npm run build"
   publish   = "dist"
-  functions = "../netlify/functions"
+  functions = "netlify/functions"
 
 [build.environment]
   NODE_VERSION = "20"
 
 [dev]
   port       = 8888
-  targetPort = 5173
+  targetPort = 3000
   autoLaunch = false
 
 [functions]
   node_bundler   = "esbuild"
-  included_files = ["../node_modules/pdf-parse/**"]
+  included_files = ["node_modules/pdf-parse/**", "data/formasi-retrokarir.json"]
 
 [functions."analyze"]
+  timeout = 26
+
+[functions."match-formasi"]
   timeout = 26
 
 [[redirects]]
   from   = "/api/analyze"
   to     = "/.netlify/functions/analyze"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/api/match-formasi"
+  to     = "/.netlify/functions/match-formasi"
   status = 200
   force  = true
 
