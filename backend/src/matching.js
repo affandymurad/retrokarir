@@ -60,7 +60,8 @@ const RE_BAHASA = /toefl|ielts|toeic|sertifikat\s+(kemampuan\s+)?bahasa|kemampua
 // Formasi yang mensyaratkan sertifikat bahasa (TOEFL/IELTS/TOEIC, dll.).
 export function requiresLanguageCert(formasi) {
   const s = formasi.syarat || {};
-  return !!s.toefl_min || (s.syarat_khusus || []).some(k => RE_BAHASA.test(String(k)));
+  // Semua formasi Kemenlu mewajibkan sertifikat bahasa (nilai minimal tidak dinyatakan).
+  return !!s.toefl_min || formasi.instansi_kode === 'kemenlu' || (s.syarat_khusus || []).some(k => RE_BAHASA.test(String(k)));
 }
 
 export function passesJenisRule(formasi, facts) {

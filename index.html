@@ -223,7 +223,8 @@ tbody tr.row:hover .ttl{color:var(--primary)}
 .btn-save[aria-pressed="true"]{background:var(--primary-soft);border-color:transparent;color:var(--primary)}
 .btn-compare{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);flex:none;transition:background .15s,color .15s,border-color .15s}
 .btn-compare:hover{background:var(--soft);color:var(--ink)}
-.btn-compare[aria-pressed="true"]{background:var(--green-soft);border-color:transparent;color:var(--green)}
+.btn-compare[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 1px 4px color-mix(in srgb,var(--green) 45%,transparent)}
+.btn-compare[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--green) 88%,#000);color:#fff}
 .compare-table{width:100%;border-collapse:collapse;min-width:640px}
 .compare-table th,.compare-table td{padding:12px 14px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);vertical-align:top;text-align:start}
 .compare-table th:first-child,.compare-table td:first-child{position:sticky;inset-inline-start:0;background:var(--soft);font-weight:600;font-size:12.5px;color:var(--muted);min-width:150px;z-index:1}
@@ -311,6 +312,8 @@ tbody tr.row:hover .ttl{color:var(--primary)}
 .rk-date-display{position:absolute;left:14px;top:0;height:42px;display:flex;align-items:center;font-size:14px;color:var(--ink);pointer-events:none;white-space:nowrap;overflow:hidden;max-width:calc(100% - 38px)}
 .rk-date-display.placeholder{color:var(--muted)}
 .rk-age-label{flex:0 0 auto;white-space:nowrap;font-size:12px;font-weight:600;color:var(--primary);padding:4px 10px;border-radius:999px;background:var(--primary-soft)}
+.inst-wiki-ico{display:inline-grid;place-items:center;width:18px;height:18px;margin-inline-start:4px;vertical-align:middle;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--muted);font:700 11px/1 Georgia,'Times New Roman',serif;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.inst-wiki-ico:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
 .rk-rasio{margin-top:8px;font-size:12px;color:var(--ink);padding:5px 8px;border-radius:8px;background:var(--primary-soft);display:inline-block}
 .rk-rasio strong{color:var(--primary);font-variant-numeric:tabular-nums}
 .rk-rasio-note{margin:8px 2px 0;font-size:12px;color:var(--muted);line-height:1.55}
@@ -784,6 +787,10 @@ body:has(dialog[open]){overflow:hidden}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="instansiSearch" type="search" placeholder="Cari nama kementerian/lembaga atau nomor surat pengumuman…" aria-label="Cari instansi" autocomplete="off">
         </div>
+        <button type="button" class="btn" id="instansiPdfBtn" title="Unduh seluruh daftar instansi sebagai PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+          <span>Unduh PDF</span>
+        </button>
       </div>
     </div>
     <div class="rk-banner" style="margin:14px 20px 0">
@@ -818,13 +825,17 @@ body:has(dialog[open]){overflow:hidden}
       </div>
       <div class="status">
         <span class="sdot" aria-hidden="true"></span>
-        <span>Maks. 4 formasi sekaligus</span>
+        <span id="compareLimitLabel">Maks. 5 formasi sekaligus</span>
       </div>
     </div>
     <div class="toolbar">
       <div class="trow trow-main">
         <span class="sub" style="font-size:12.5px;color:var(--muted)">Klik ikon <strong>Bandingkan</strong> pada baris formasi (tab Semua Formasi / Formasi Tersimpan) untuk menambahkannya ke sini.</span>
         <div class="tactions">
+          <button type="button" class="btn" id="compareDownloadBtn" title="Unduh perbandingan sebagai PDF">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+            <span>Unduh PDF</span>
+          </button>
           <button type="button" class="btn" id="compareClearBtn">Kosongkan Komparasi</button>
         </div>
       </div>
@@ -978,7 +989,7 @@ body:has(dialog[open]){overflow:hidden}
 
   <footer class="site-foot">
     <span>Retrokarir · Penyimpanan tema &amp; bookmark tersimpan lokal di browser ini</span>
-    <span>Dibuat oleh <a href="http://affandymurad.github.io/" target="_blank" rel="noopener">Affandy Murad</a> · Lisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA 4.0</a></span>
+    <span>Dibuat oleh <a href="http://affandymurad.github.io/" target="_blank" rel="noopener">Affandy Murad</a> · Lisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener">CC-BY-SA 4.0</a></span>
   </footer>
 </main>
 
@@ -1157,6 +1168,10 @@ body:has(dialog[open]){overflow:hidden}
     <button type="button" class="btn" id="detailCompareBtn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
       <span id="detailCompareBtnText">Bandingkan</span>
+    </button>
+    <button type="button" class="btn" id="detailPdfDlBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+      <span>Unduh PDF</span>
     </button>
     <button type="button" class="btn primary" id="detailPdfBtn">Lihat Sumber Resmi</button>
   </div>
@@ -1611,16 +1626,13 @@ const stripTags = s => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, '
 const isPdfUrl = u => /\.pdf(\?|#|$)/i.test(String(u ?? ''));
 const fmtNum = n => new Intl.NumberFormat('id-ID').format(n);
 const fmtKuota = n => (n === null || n === undefined || !Number.isFinite(Number(n))) ? 'Lihat lampiran resmi' : `${fmtNum(n)} formasi`;
-const fmtJuta = n => {
-  const jt = n / 1000000;
-  return Number.isInteger(jt) ? String(jt) : jt.toFixed(1).replace('.', ',');
-};
-const fmtGajiRingkas = (min, max) => {
-  if (!min && !max) return 'Tidak dicantumkan di dokumen';
-  if (min && max) return `Rp${fmtJuta(min)} – ${fmtJuta(max)} jt`;
-  return `Rp${fmtJuta(min || max)} jt`;
-};
 const fmtRp = n => 'Rp' + new Intl.NumberFormat('id-ID').format(n);
+// Estimasi gaji lengkap (tanpa pembulatan) untuk PDF, mis. "Rp6.360.320 – Rp7.700.650".
+const fmtGajiDetail = (min, max) => {
+  if (!min && !max) return 'Tidak dicantumkan di dokumen';
+  if (min && max) return min === max ? fmtRp(min) : `${fmtRp(min)} – ${fmtRp(max)}`;
+  return fmtRp(min || max);
+};
 
 function readJsonLS(key, fallback) {
   try {
@@ -1653,7 +1665,7 @@ loadInitialData();
 /* ================= DATASET RINCI PENUH (HASIL PARSING PDF) ================= */
 /* 11 dari 23 instansi sudah diparsing penuh per-jabatan dari lampiran resmi (lihat public/data/formasi-full-stats.json).
    Sisanya tetap pakai ringkasan di FORMASI_DATA di atas sampai diparsing pada sesi berikutnya. */
-const PARSED_INSTANSI_PENUH = ["kemenkeu","kemdiktisaintek","kemenhut","bgn","kemenkum","kemenimipas","kemenag","kejaksaan","kkp","kemenham","kemenkop","bps","bpk","kemendikdasmen","kemenlu","bkkbn","bpkp","mahkamahagung","polri","kemenkes","kementan","bin"];
+const PARSED_INSTANSI_PENUH = ["kemenkeu","kemdiktisaintek","kemenhut","bgn","kemenkum","kemenimipas","kemenag","kejaksaan","kkp","kemenham","kemenkop","bps","bpk","kemendikdasmen","kemenlu","bkkbn","bpkp","mahkamahagung","polri","kemenkes","kementan","bin","bssn"];
 
 /* Jadwal acuan nasional seleksi CPNS TA 2026 (sumber: tabel jadwal pada Lampiran/Pengumuman BSSN, pola yang sama
    dimuat ulang di hampir semua pengumuman instansi lain). Tanggal pendaftaran beberapa instansi bisa berbeda
@@ -1996,18 +2008,20 @@ function saveBookmarks() {
   $('savedCountTop').textContent = fmtNum(savedIds.size);
   $('savedCountTab').textContent = fmtNum(savedIds.size);
   $('topSavedBtn').setAttribute('aria-pressed', String(state.tab === 'tersimpan'));
+  syncRkActionButtons();
 }
 
 function saveCompare() {
   try { localStorage.setItem(COMPARE_KEY, JSON.stringify([...compareIds])); } catch {}
   $('compareCountTab').textContent = fmtNum(compareIds.size);
+  syncRkActionButtons();
 }
 
 // Menyegarkan status tombol Simpan/Bandingkan di semua tempat (daftar formasi,
 // kartu hasil Retrokarir, tab Komparasi) agar tidak basi setelah aksi dari modal.
-function refreshActionStates() {
-  renderFormasiView();
-  if (state.tab === 'komparasi') renderCompareTab();
+// Menyamakan status tombol Simpan/Bandingkan di kartu hasil analisis dengan data tersimpan.
+// Dipanggil setiap data berubah (dari mana pun) dan saat berpindah tab.
+function syncRkActionButtons() {
   document.querySelectorAll('#rkResults [data-save-id]').forEach(btn => {
     const on = savedIds.has(btn.dataset.saveId);
     btn.setAttribute('aria-pressed', String(on));
@@ -2019,6 +2033,13 @@ function refreshActionStates() {
     btn.setAttribute('aria-pressed', String(on));
     btn.title = on ? 'Hapus dari komparasi' : 'Bandingkan formasi ini';
   });
+}
+
+// Menyegarkan seluruh tampilan terkait setelah aksi Simpan/Bandingkan.
+function refreshActionStates() {
+  renderFormasiView();
+  if (state.tab === 'komparasi') renderCompareTab();
+  syncRkActionButtons();
 }
 
 function toggleCompare(id) {
@@ -2285,7 +2306,7 @@ function getFilteredItems() {
       const s = x.syarat || {};
       if (state.syarat === 'wajib_str') return s.butuh_str === true;
       if (state.syarat === 'wajib_menikah') return s.boleh_menikah === false;
-      if (state.syarat === 'ada_toefl') return !!s.toefl_min;
+      if (state.syarat === 'ada_toefl') return bahasaWajib(x);
       if (state.syarat === 'ada_ipk') return s.ipk_min != null;
       return true;
     });
@@ -2363,6 +2384,20 @@ function syncSelectVisuals() {
   $('fSyarat').classList.toggle('set', !!state.syarat);
 }
 
+// Syarat sertifikat bahasa: nilai minimal sering tidak disebut, tetapi sertifikatnya wajib.
+// Semua formasi Kemenlu mewajibkan sertifikat bahasa (nilai minimal tidak dinyatakan).
+const RE_BAHASA = /toefl|ielts|toeic|sertifikat\s+(kemampuan\s+)?bahasa|kemampuan\s+bahasa|bahasa\s+(inggris|asing|mandarin|arab|jepang|korea|jerman|prancis|rusia)/i;
+function bahasaWajib(item) {
+  const s = (item && item.syarat) || {};
+  return !!s.toefl_min || (item && item.instansi_kode === 'kemenlu') || (s.syarat_khusus || []).some(k => RE_BAHASA.test(String(k)));
+}
+const BAHASA_TANPA_MIN = 'Wajib sertifikat bahasa (nilai minimal tidak disebutkan di pengumuman)';
+function bahasaLabel(item) {
+  const s = (item && item.syarat) || {};
+  if (s.toefl_min) return String(s.toefl_min);
+  return bahasaWajib(item) ? BAHASA_TANPA_MIN : 'Tidak disyaratkan';
+}
+
 function renderSyaratBadges(item) {
   const s = item.syarat || {};
   const tags = [];
@@ -2376,6 +2411,8 @@ function renderSyaratBadges(item) {
   }
   if (s.toefl_min) {
     tags.push(`<span class="tg t-warn">${esc(s.toefl_min)}</span>`);
+  } else if (bahasaWajib(item)) {
+    tags.push(`<span class="tg t-warn" title="${esc(BAHASA_TANPA_MIN)}">Sertifikat Bahasa</span>`);
   }
   if (s.butuh_str === true) {
     tags.push(`<span class="tg t-warn">Wajib STR Aktif</span>`);
@@ -2440,7 +2477,7 @@ function formasiCellsHtml(item) {
         <td class="col-lokasi">
           <div class="prov-name">${esc(item.lokasi_provinsi)}</div>
           <div class="sub">${esc(item.lokasi_detail)}</div>
-          <div class="gaji-txt">${esc(fmtGajiRingkas(item.gaji_min, item.gaji_max))}</div>
+          <div class="gaji-txt">${esc(fmtGajiDetail(item.gaji_min, item.gaji_max))}</div>
         </td>
         <td class="col-syarat">${renderSyaratBadges(item)}</td>
         <td class="col-aksi">
@@ -2545,6 +2582,37 @@ const PELAMAR_SUBMIT_BKN = {
   kemenlu: { pelamar: 3033, submit: 766 }
 };
 
+// Artikel Wikipedia bahasa Indonesia tiap instansi (judul sudah diverifikasi via API Wikipedia).
+const WIKI_ID = {
+  "kemenkeu": "Kementerian Keuangan Republik Indonesia",
+  "kemenkes": "Kementerian Kesehatan Republik Indonesia",
+  "kemendikdasmen": "Kementerian Pendidikan Dasar dan Menengah Republik Indonesia",
+  "kemdiktisaintek": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi Republik Indonesia",
+  "kemenag": "Kementerian Agama Republik Indonesia",
+  "kemenimipas": "Kementerian Imigrasi dan Pemasyarakatan Republik Indonesia",
+  "kejaksaan": "Kejaksaan Agung Republik Indonesia",
+  "mahkamahagung": "Mahkamah Agung Republik Indonesia",
+  "bps": "Badan Pusat Statistik",
+  "bgn": "Badan Gizi Nasional",
+  "bssn": "Badan Siber dan Sandi Negara",
+  "polri": "Kepolisian Negara Republik Indonesia",
+  "kemenhut": "Kementerian Kehutanan Republik Indonesia",
+  "kemenkum": "Kementerian Hukum Republik Indonesia",
+  "kemenham": "Kementerian Hak Asasi Manusia Republik Indonesia",
+  "kementan": "Kementerian Pertanian Republik Indonesia",
+  "kkp": "Kementerian Kelautan dan Perikanan Republik Indonesia",
+  "bkkbn": "Kementerian Kependudukan dan Pembangunan Keluarga/Badan Kependudukan dan Keluarga Berencana Nasional Republik Indonesia",
+  "kemenkop": "Kementerian Koperasi Republik Indonesia",
+  "kemenlu": "Kementerian Luar Negeri Republik Indonesia",
+  "bpkp": "Badan Pengawasan Keuangan dan Pembangunan",
+  "bpk": "Badan Pemeriksa Keuangan Republik Indonesia",
+  "bin": "Badan Intelijen Negara Republik Indonesia"
+};
+function wikiUrl(kode) {
+  const t = WIKI_ID[kode];
+  return t ? 'https://id.wikipedia.org/wiki/' + encodeURI(t.replace(/ /g, '_')) : null;
+}
+
 // Rasio Pesaing per instansi (sama dengan tab Daftar Instansi): Total Resmi / Submit.
 function rasioPesaing(kode) {
   const ins = INSTANSI_LIST.find(x => x.kode === kode);
@@ -2588,7 +2656,7 @@ function renderInstansiTab() {
         <div class="inst-name-row">
           ${logoBadgeHtml(ins.kode, mono, 'inst-logo')}
           <div>
-            <div class="ttl">${esc(ins.nama)}</div>
+            <div class="ttl">${esc(ins.nama)}${wikiUrl(ins.kode) ? ` <a class="inst-wiki-ico" href="${wikiUrl(ins.kode)}" target="_blank" rel="noopener noreferrer" title="Lihat ${esc(ins.singkatan)} di Wikipedia bahasa Indonesia" aria-label="Wikipedia: ${esc(ins.nama)}">W</a>` : ''}</div>
             <div class="sub">${esc(ins.singkatan)}</div>
           </div>
         </div>
@@ -2629,8 +2697,10 @@ function renderInstansiTab() {
 /* ================= RENDER TAB KOMPARASI ================= */
 function renderCompareTab() {
   const items = [...compareIds].map(id => activeData.find(x => x.id === id)).filter(Boolean);
-  $('compareCountBadge').textContent = `${fmtNum(items.length)} dipilih`;
+  $('compareCountBadge').textContent = `${fmtNum(items.length)} / ${MAX_COMPARE} dipilih`;
+  $('compareLimitLabel').textContent = `Batas komparasi: maksimal ${MAX_COMPARE} formasi`;
   $('compareClearBtn').disabled = !items.length;
+  $('compareDownloadBtn').disabled = !items.length;
   const wrap = $('compareTableWrap');
 
   if (!items.length) {
@@ -2651,10 +2721,10 @@ function renderCompareTab() {
     { lbl:'Jenis Formasi', get: x => esc(x.jenis_formasi) },
     { lbl:'Provinsi', get: x => esc(x.lokasi_provinsi) },
     { lbl:'Lokasi Detail', get: x => esc(x.lokasi_detail) },
-    { lbl:'Estimasi Gaji', get: x => esc(fmtGajiRingkas(x.gaji_min, x.gaji_max)) },
+    { lbl:'Estimasi Gaji', get: x => esc(fmtGajiDetail(x.gaji_min, x.gaji_max)) },
     { lbl:'Batas Usia', get: x => (x.syarat && (x.syarat.usia_min || x.syarat.usia_max)) ? `${x.syarat.usia_min ?? '–'} – ${x.syarat.usia_max ?? '–'} tahun` : '–' },
     { lbl:'IPK Minimal', get: x => (x.syarat && x.syarat.ipk_min) ? String(x.syarat.ipk_min) : 'Tidak disyaratkan' },
-    { lbl:'TOEFL / Bahasa', get: x => (x.syarat && x.syarat.toefl_min) || 'Tidak disyaratkan' },
+    { lbl:'TOEFL / Bahasa', get: x => esc(bahasaLabel(x)) },
     { lbl:'Syarat Khusus', get: x => (x.syarat && x.syarat.syarat_khusus && x.syarat.syarat_khusus.length) ? x.syarat.syarat_khusus.map(k => esc(stripTags(k))).join('<br>') : '–' },
     { lbl:'Nomor Surat', get: x => esc(x.nomor_surat || '-') }
   ];
@@ -2664,7 +2734,7 @@ function renderCompareTab() {
     html += `<th><div class="compare-col-head">
       <button type="button" class="compare-remove" data-uncompare-id="${esc(x.id)}">✕ Hapus</button>
       <div class="ttl">${esc(x.jabatan)}</div>
-      <div class="sub" style="display:flex;align-items:center;gap:6px">${logoBadgeHtml(x.instansi_kode, monoOf(x.instansi_kode), 'mini-logo')}${esc(x.instansi_nama)}</div>
+      <div class="sub">${esc(x.instansi_nama)}</div>
     </div></th>`;
   }
   html += '</tr></thead><tbody>';
@@ -2692,6 +2762,7 @@ window.addEventListener('popstate', () => {
 });
 function render() {
   syncTabUrl();
+  syncRkActionButtons();
   document.querySelectorAll('.tabsbar .chip').forEach(btn => {
     btn.setAttribute('aria-selected', String(btn.dataset.tab === state.tab));
   });
@@ -2884,7 +2955,7 @@ function openDetailModal(id) {
         </div>
         <div class="meta-item">
           <div class="meta-lbl">Sertifikat Bahasa Inggris / TOEFL</div>
-          <div class="meta-val">${esc(s.toefl_min || 'Tidak disyaratkan')}</div>
+          <div class="meta-val">${esc(bahasaLabel(item))}</div>
         </div>
         <div class="meta-item">
           <div class="meta-lbl">Status Pernikahan</div>
@@ -3204,6 +3275,9 @@ $('rkYt').addEventListener('click', e => {
   $('rkYt').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video pitching Retrokarir di Hackathon PIDI Bank Indonesia OJK 2026" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 });
 $('rkAboutModal').addEventListener('close', rkYtReset);
+$('instansiPdfBtn').addEventListener('click', downloadInstansiPdf);
+$('detailPdfDlBtn').addEventListener('click', downloadDetailPdf);
+$('compareDownloadBtn').addEventListener('click', downloadComparePdf);
 $('rkAboutBtn').addEventListener('click', () => {
   const dlg = $('rkAboutModal');
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
@@ -3639,6 +3713,472 @@ function rkReasonRows(item, eligibility, jenjangUser, domisili, nasionalOk) {
   return out;
 }
 
+// Footer seragam untuk semua PDF: nomor halaman, sumber data, dan kredit pembuat.
+const CC_BY_SA_DEED = 'https://creativecommons.org/licenses/by-sa/4.0/deed.id';
+const CREATOR_URL = 'http://affandymurad.github.io/';
+
+function pdfFooter(doc, sumber) {
+  const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 39.685;
+  const BORD = [222, 227, 242], GREY = [82, 96, 128], BLUE = [46, 79, 156];
+  const n = doc.getNumberOfPages();
+  const pageUrl = location.href.split('#')[0]; // URL lengkap halaman asal (termasuk tab)
+  const LG = 22, TX = M + LG + 7; // logo Retrokarir di kiri, teks bergeser ke kanannya
+  for (let pg = 1; pg <= n; pg++) {
+    doc.setPage(pg);
+    doc.setDrawColor(...BORD); doc.setLineWidth(0.5); doc.line(M, H - 37, W - M, H - 37);
+    // Logo Retrokarir: kotak biru bersudut membulat dengan huruf R
+    doc.setFillColor(59, 130, 246); doc.roundedRect(M, H - 31, LG, LG, 5, 5, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(255, 255, 255);
+    doc.text('R', M + LG / 2, H - 31 + LG / 2 + 4.6, { align: 'center' });
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...GREY);
+    doc.text(`Page ${pg} of ${n}`, TX, H - 28);
+    doc.text(pdfText(sumber), W - M, H - 28, { align: 'right' });
+    // baris 2: kredit pembuat + URL halaman; baris 3: lisensi + tautan deed
+    doc.setFontSize(7);
+    const lead = 'Dibuat oleh Affandy Murad · ';
+    doc.setTextColor(...GREY); doc.text(lead, TX, H - 18);
+    const x1 = TX + doc.getTextWidth(lead), w1 = doc.getTextWidth(CREATOR_URL);
+    doc.setTextColor(...BLUE); doc.text(CREATOR_URL, x1, H - 18);
+    doc.link(x1, H - 26, w1, 10, { url: CREATOR_URL });
+    const wp = doc.getTextWidth(pageUrl);
+    doc.text(pageUrl, W - M, H - 18, { align: 'right' });
+    doc.link(W - M - wp, H - 26, wp, 10, { url: pageUrl });
+    const lic = 'Lisensi CC BY-SA 4.0 · ';
+    doc.setTextColor(...GREY); doc.text(lic, TX, H - 8);
+    const x2 = TX + doc.getTextWidth(lic), w2 = doc.getTextWidth(CC_BY_SA_DEED);
+    doc.setTextColor(...BLUE); doc.text(CC_BY_SA_DEED, x2, H - 8);
+    doc.link(x2, H - 16, w2, 10, { url: CC_BY_SA_DEED });
+  }
+}
+
+// Logo instansi -> PNG data URL (SVG/PNG dirasterisasi lewat canvas agar bisa dipakai jsPDF).
+function loadLogoDataUrl(kode) {
+  return new Promise(res => {
+    const ext = LOGO_EXT[kode];
+    if (!ext) return res(null);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = c.height = 128;
+        const g = c.getContext('2d');
+        const iw = img.naturalWidth || 128, ih = img.naturalHeight || 128, sc = Math.min(128 / iw, 128 / ih);
+        g.drawImage(img, (128 - iw * sc) / 2, (128 - ih * sc) / 2, iw * sc, ih * sc);
+        res(c.toDataURL('image/png'));
+      } catch { res(null); }
+    };
+    img.onerror = () => res(null);
+    img.src = `assets/logos/${kode}.${ext}`;
+  });
+}
+
+// Penafian yang dipakai di setiap PDF. Elemen: [label, teks, nada, url tautan (opsional)].
+function pdfPenafianRows() {
+  const uu = new URL('sumber/UU-Nomor-27-Tahun-2022-Pelindungan-Data-Pribadi.pdf', document.baseURI).href;
+  return [
+    ['Independen', 'Retrokarir adalah alat bantu independen dan bukan layanan resmi BKN, SSCASN, maupun instansi pemerintah mana pun.', 'warn'],
+    ['Hanya Estimasi', 'Hasil dan angka yang ditampilkan adalah estimasi dan tidak menjamin kelulusan, kelayakan administrasi, ataupun penerimaan. Keputusan akhir ada pada panitia seleksi.', 'warn'],
+    ['Penilaian AI', 'AI dapat keliru menilai atau salah membaca CV. Periksa kembali syarat jurusan, usia, IPK, dan dokumen yang diminta.'],
+    ['Sumber Formasi', 'Data formasi bersumber dari dokumen pengumuman dan dapat berubah atau memuat kekeliruan. Rujuk sscasn.bkn.go.id dan pengumuman resmi instansi sebelum mendaftar.'],
+    ['Data Pribadi', 'Retrokarir berkomitmen mematuhi UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP): minimisasi data, tanpa penyimpanan CV dan hasil analisis di server, serta pemrosesan atas tindakan Anda. Pemrosesan oleh Google Gemini mengikuti kebijakan privasi Google.'],
+    ['Dasar Hukum', 'Teks resmi UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (salinan PDF dari peraturan.bpk.go.id): ' + uu, '', uu],
+    ['Nasihat Karir', 'Nasihat karir bersifat umum dan tidak menggantikan konsultasi profesional.'],
+    ['Tanggung Jawab', 'Pengguna bertanggung jawab atas kebenaran data yang diisi serta pemakaian API key dan kuota Gemini miliknya sendiri.']
+  ];
+}
+
+// PDF komparasi: formasi yang dipilih berdampingan (A4 lanskap).
+async function downloadComparePdf() {
+  const items = [...compareIds].map(id => activeData.find(x => x.id === id)).filter(Boolean);
+  if (!items.length) { showToast('Pilih formasi untuk dibandingkan terlebih dahulu'); return; }
+  const btn = $('compareDownloadBtn');
+  if (btn) btn.disabled = true;
+  try {
+    await rkLoadJsPdf();
+    const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4', orientation: 'landscape' });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 39.685, CW = W - 2 * M, FOOT = 44;
+    const BLUE = [46, 79, 156], BORD = [222, 227, 242], LIGHT = [245, 247, 252], NAVY = [12, 26, 54], GREY = [82, 96, 128], GREEN = [6, 95, 70];
+    const AMBER = [180, 83, 9], AMBERBG = [255, 247, 237];
+    const LW = 96, n = items.length, CWID = (CW - LW) / n;
+    const today = new Date().toISOString().slice(0, 10);
+    const logos = await Promise.all(items.map(it => loadLogoDataUrl(it.instansi_kode)));
+    let y = 0;
+
+    doc.setFillColor(...BLUE); doc.rect(0, 0, W, 84, 'F');
+    doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(19);
+    doc.text('Komparasi Formasi CPNS 2026', M, 38);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+    doc.text(pdfText(`${n} formasi dibandingkan (maksimal ${MAX_COMPARE})  ·  ${today}`), M, 58);
+    y = 100;
+
+    const ensure = h => { if (y + h > H - FOOT) { doc.addPage(); y = M; return true; } return false; };
+    const fit = (txt, w, size, font) => { doc.setFont('helvetica', font); doc.setFontSize(size); return doc.splitTextToSize(pdfText(txt) || '-', w - 10); };
+
+    // Kepala kolom: logo + jabatan + instansi
+    const drawHead = () => {
+      const heads = items.map(it => {
+        const inst = INSTANSI_LIST.find(x => x.kode === it.instansi_kode);
+        return { jab: fit(it.jabatan, CWID - 24, 8.6, 'bold'), ins: fit(inst ? inst.singkatan : it.instansi_nama, CWID - 24, 7.6, 'normal') };
+      });
+      const h = Math.max(...heads.map(x => x.jab.length * 10.4 + x.ins.length * 9.2 + 14), 40);
+      ensure(h + 40);
+      doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+      doc.setFillColor(...BLUE); doc.rect(M, y, LW, h, 'FD');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(255, 255, 255); doc.text('Aspek', M + 6, y + 14);
+      items.forEach((it, i) => {
+        const x = M + LW + i * CWID;
+        doc.setFillColor(...BLUE); doc.rect(x, y, CWID, h, 'FD');
+        if (logos[i]) { doc.setFillColor(255, 255, 255); doc.roundedRect(x + 5, y + 6, 17, 17, 3, 3, 'F'); doc.addImage(logos[i], 'PNG', x + 6, y + 7, 15, 15); }
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.6); doc.setTextColor(255, 255, 255);
+        doc.text(heads[i].jab, x + (logos[i] ? 26 : 6), y + 14);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.6);
+        doc.text(heads[i].ins, x + (logos[i] ? 26 : 6), y + 14 + heads[i].jab.length * 10.4);
+      });
+      y += h;
+    };
+    drawHead();
+
+    const cap = (arr, max) => { const out = []; let used = 0; for (const t of arr) { if (used + t.length > max) { out.push(`(+${arr.length - out.length} lainnya)`); break; } out.push(t); used += t.length; } return out.join(', '); };
+    const khusus = it => {
+      const seen = new Set(), out = [];
+      for (const k of ((it.syarat || {}).syarat_khusus || [])) { const t = stripTags(k).replace(/\s+/g, ' ').trim(); if (t && !seen.has(t)) { seen.add(t); out.push('- ' + t); } }
+      const text = out.join('\n');
+      return text.length > 1100 ? text.slice(0, 1100) + '...' : (text || 'Tidak ada');
+    };
+    const sy = it => it.syarat || {};
+    const ROWS = [
+      ['Instansi', it => it.instansi_nama],
+      ['Unit Kerja', it => it.unit_kerja],
+      ['Jenis Formasi', it => it.jenis_formasi],
+      ['Kuota', it => fmtKuota(it.kuota)],
+      ['Jenjang', it => (it.jenjang || []).join(', ')],
+      ['Jurusan', it => cap(it.jurusan || [], 420)],
+      ['Provinsi', it => it.lokasi_provinsi],
+      ['Lokasi Detail', it => it.lokasi_detail],
+      ['Estimasi Gaji', it => fmtGajiDetail(it.gaji_min, it.gaji_max)],
+      ['Batas Usia', it => (sy(it).usia_min != null || sy(it).usia_max != null) ? `${sy(it).usia_min ?? '-'} - ${sy(it).usia_max ?? '-'} tahun` : 'Tidak dicantumkan'],
+      ['IPK Minimal', it => sy(it).ipk_min != null ? String(sy(it).ipk_min).replace('.', ',') : 'Tidak disyaratkan'],
+      ['TOEFL / Bahasa', it => bahasaLabel(it)],
+      ['Wajib STR', it => sy(it).butuh_str === true ? 'Ya' : 'Tidak'],
+      ['Status Menikah', it => sy(it).boleh_menikah === false ? 'Wajib belum menikah' : 'Tidak dibatasi'],
+      ['Rasio Pesaing', it => { const r = rasioPesaing(it.instansi_kode); return r ? `${fmtNum(r.total)} / ${fmtNum(r.submit)} = ${r.rasio.toFixed(2).replace('.', ',')}` : '-'; }],
+      ['Syarat Khusus', khusus],
+      ['Nomor Surat', it => it.nomor_surat || '-'],
+      ['ID Formasi', it => it.id]
+    ];
+    ROWS.forEach(([label, get], ri) => {
+      const cells = items.map(it => fit(get(it), CWID, 7.8, 'normal'));
+      const h = Math.max(...cells.map(l => l.length * 9.2 + 9), 20);
+      if (ensure(h)) drawHead();
+      doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+      doc.setFillColor(...LIGHT); doc.rect(M, y, LW, h, 'FD');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(7.8); doc.setTextColor(...NAVY);
+      doc.text(doc.splitTextToSize(label, LW - 10), M + 5, y + 12);
+      cells.forEach((lines, i) => {
+        const x = M + LW + i * CWID;
+        doc.setFillColor(...(ri % 2 ? LIGHT : [255, 255, 255])); doc.rect(x, y, CWID, h, 'FD');
+        doc.setFont('helvetica', label === 'Kuota' || label === 'Estimasi Gaji' || label === 'Rasio Pesaing' ? 'bold' : 'normal'); doc.setFontSize(7.8);
+        doc.setTextColor(...(label === 'Kuota' || label === 'Estimasi Gaji' || label === 'Rasio Pesaing' ? GREEN : NAVY));
+        doc.text(lines, x + 5, y + 12);
+      });
+      y += h;
+    });
+
+    // Penafian
+    y += 14;
+    ensure(210);
+    doc.setFillColor(...BLUE); doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+    doc.rect(M, y, CW, 21.7, 'FD');
+    doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+    doc.text('Penafian (Disclaimer)', M + 6, y + 14);
+    y += 21.7;
+    const PLW = 110, PVW = CW - PLW;
+    for (const [label, value, tone, url] of pdfPenafianRows()) {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2);
+      const lines = doc.splitTextToSize(pdfText(value), PVW - 12);
+      const h = Math.max(19, lines.length * 9.4 + 9);
+      ensure(h);
+      doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+      doc.setFillColor(...LIGHT); doc.rect(M, y, PLW, h, 'FD');
+      doc.setFillColor(...(tone === 'warn' ? AMBERBG : LIGHT)); doc.rect(M + PLW, y, PVW, h, 'FD');
+      doc.setFont('helvetica', 'bold'); doc.setTextColor(...NAVY); doc.text(label, M + 5, y + 12.5);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(...(tone === 'warn' ? AMBER : NAVY));
+      doc.text(lines, M + PLW + 6, y + 12.5);
+      if (url) doc.link(M + PLW, y, PVW, h, { url });
+      y += h;
+    }
+    pdfFooter(doc, 'Retrokarir · Sumber: surat pengumuman resmi CPNS 2026');
+    doc.save(`retrokarir-komparasi-${today}.pdf`);
+  } catch (err) {
+    showToast(err.message || 'Gagal membuat PDF');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+// PDF satu formasi (dari modal detail): seluruh persyaratan, sumber resmi, dan penafian.
+async function downloadDetailPdf() {
+  const item = currentDetailItem;
+  if (!item) return;
+  const btn = $('detailPdfDlBtn');
+  if (btn) btn.disabled = true;
+  try {
+    await rkLoadJsPdf();
+    const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    const W = 595.28, H = 841.89, M = 39.685, CW = W - 2 * M, FOOT = 44;
+    const BLUE = [46, 79, 156], BORD = [222, 227, 242], LIGHT = [245, 247, 252], NAVY = [12, 26, 54], GREEN = [6, 95, 70], GREENBG = [237, 252, 245];
+    const AMBER = [180, 83, 9], AMBERBG = [255, 247, 237];
+    const LW = 136, VW = CW - LW;
+    const today = new Date().toISOString().slice(0, 10);
+    const inst = INSTANSI_LIST.find(x => x.kode === item.instansi_kode);
+    const logo = await loadLogoDataUrl(item.instansi_kode);
+    let y = 0, lastBox = null;
+
+    // Header + logo di kotak putih
+    doc.setFillColor(...BLUE); doc.rect(0, 0, W, 104, 'F');
+    const logoBox = 56, tx = M, tw = CW - logoBox - 16;
+    doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
+    const titleLines = doc.splitTextToSize(pdfText(item.jabatan), tw).slice(0, 2);
+    doc.text(titleLines, tx, 38);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+    doc.text(doc.splitTextToSize(pdfText(`${item.instansi_nama}  ·  ${item.jenis_formasi}  ·  ${today}`), tw).slice(0, 2), tx, 38 + titleLines.length * 20 + 2);
+    doc.setFillColor(255, 255, 255); doc.roundedRect(W - M - logoBox, 24, logoBox, logoBox, 8, 8, 'F');
+    if (logo) doc.addImage(logo, 'PNG', W - M - logoBox + 7, 31, logoBox - 14, logoBox - 14);
+    y = 122;
+
+    const ensure = h => { if (y + h > H - FOOT) { doc.addPage(); y = M; } };
+    const bar = title => {
+      ensure(21.7 + 21);
+      doc.setFillColor(...BLUE); doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+      doc.rect(M, y, CW, 21.7, 'FD');
+      doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+      doc.text(pdfText(title), M + 5.7, y + 14);
+      y += 21.7;
+    };
+    const row = (label, value, tone = '', url = '') => {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.4);
+      const lines = doc.splitTextToSize(pdfText(value) || '-', VW - 12);
+      const h = Math.max(21, lines.length * 9.66 + 10.5);
+      ensure(h);
+      lastBox = { x: M + LW, y, w: VW, h };
+      const bg = tone === 'ok' ? GREENBG : tone === 'warn' ? AMBERBG : LIGHT;
+      const fg = tone === 'ok' ? GREEN : tone === 'warn' ? AMBER : url ? BLUE : NAVY;
+      doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+      doc.setFillColor(...LIGHT); doc.rect(M, y, LW, h, 'FD');
+      doc.setFillColor(...bg); doc.rect(M + LW, y, VW, h, 'FD');
+      doc.setFont('helvetica', 'bold'); doc.setTextColor(...NAVY);
+      doc.text(doc.splitTextToSize(pdfText(label), LW - 12), M + 5.7, y + 13.5);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(...fg);
+      doc.text(lines, M + LW + 5.7, y + 13.5);
+      if (url) doc.link(lastBox.x, lastBox.y, lastBox.w, lastBox.h, { url });
+      y += h;
+    };
+    const gap = () => { y += 14; };
+    const sy = item.syarat || {};
+    const cap = (arr, max) => { const out = []; let used = 0; for (const t of arr) { if (used + t.length > max) { out.push(`(+${arr.length - out.length} lainnya)`); break; } out.push(t); used += t.length; } return out.join(', '); };
+
+    bar('Ringkasan Formasi');
+    row('Instansi', `${item.instansi_nama}${inst ? ` (${inst.singkatan})` : ''}`);
+    row('Unit Kerja', item.unit_kerja);
+    row('Jenis Formasi', item.jenis_formasi, item.jenis_formasi === 'Umum' ? '' : 'warn');
+    row('Jenjang', (item.jenjang || []).join(', '));
+    row('Jurusan', cap(item.jurusan || [], 2500));
+    row('Kuota', fmtKuota(item.kuota), 'ok');
+    row('Provinsi', item.lokasi_provinsi);
+    row('Lokasi Detail', item.lokasi_detail);
+    row('Estimasi Gaji', fmtGajiDetail(item.gaji_min, item.gaji_max), 'ok');
+    const rp = rasioPesaing(item.instansi_kode);
+    if (rp) row('Rasio Pesaing', `${fmtNum(rp.total)} / ${fmtNum(rp.submit)} = ${rp.rasio.toFixed(2).replace('.', ',')}  (Total Resmi / Submit instansi; makin besar, persaingan makin longgar. Hanya tambahan pertimbangan.)`);
+    gap();
+
+    bar('Persyaratan');
+    row('Batas Usia', (sy.usia_min != null || sy.usia_max != null) ? `${sy.usia_min ?? '-'} - ${sy.usia_max ?? '-'} tahun` : 'Tidak dicantumkan');
+    row('IPK Minimal', sy.ipk_min != null ? String(sy.ipk_min).replace('.', ',') : 'Tidak disyaratkan (nilai ijazah)');
+    row('TOEFL / Bahasa', bahasaLabel(item), bahasaWajib(item) ? 'warn' : '');
+    row('Wajib STR Aktif', sy.butuh_str === true ? 'Ya' : 'Tidak');
+    row('Status Menikah', sy.boleh_menikah === false ? 'Wajib belum menikah' : 'Tidak dibatasi');
+    const seen = new Set(), khusus = [];
+    for (const k of (sy.syarat_khusus || [])) { const t = stripTags(k).replace(/\s+/g, ' ').trim(); if (t && !seen.has(t)) { seen.add(t); khusus.push('- ' + t); } }
+    row('Syarat Khusus', khusus.length ? khusus.join('\n') : 'Tidak ada');
+    gap();
+
+    const bp = item.bukti_pdf || {};
+    bar('Sumber Resmi');
+    row('Nomor Surat', item.nomor_surat || '-');
+    row('Dokumen', bp.judul_dokumen || '-');
+    if (bp.nama_file) row('Nama Berkas', bp.nama_file);
+    if (bp.halaman) row('Halaman', String(bp.halaman));
+    if (bp.url_pdf) row('Tautan', bp.url_pdf, '', bp.url_pdf);
+    if (bp.kutipan_teks) row('Kutipan Bukti', String(bp.kutipan_teks).slice(0, 700) + (String(bp.kutipan_teks).length > 700 ? '...' : ''));
+    row('ID Formasi', item.id);
+    gap();
+
+    ensure(250);
+    bar('Penafian (Disclaimer)');
+    for (const [l, t, tone, url] of pdfPenafianRows()) {
+      row(l, t, tone, url || '');
+    }
+    pdfFooter(doc, 'Retrokarir · Sumber: surat pengumuman resmi CPNS 2026');
+    doc.save(`retrokarir-formasi-${String(item.id).toLowerCase()}-${today}.pdf`);
+  } catch (err) {
+    showToast(err.message || 'Gagal membuat PDF');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+// PDF seluruh Daftar Instansi (23 instansi), dengan gaya yang sama dengan PDF hasil pencocokan.
+async function downloadInstansiPdf() {
+  const btn = $('instansiPdfBtn');
+  if (btn) btn.disabled = true;
+  try {
+    await rkLoadJsPdf();
+    const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    const W = 595.28, H = 841.89, M = 39.685, CW = W - 2 * M, FOOT = 40;
+    const BLUE = [46, 79, 156], BORD = [222, 227, 242], LIGHT = [245, 247, 252], NAVY = [12, 26, 54], GREY = [82, 96, 128], GREEN = [6, 95, 70];
+    const AMBER = [180, 83, 9], AMBERBG = [255, 247, 237];
+    const today = new Date().toISOString().slice(0, 10);
+    const COLS = [['No', 24], ['Instansi', 128], ['Nomor Surat', 84], ['Jenjang Dibuka', 84], ['Total Formasi', 52], ['Pelamar / Submit', 66], ['Rasio Pesaing', 77.9]];
+    let y = 0;
+
+    doc.setFillColor(...BLUE); doc.rect(0, 0, W, 96.4, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text('Daftar Instansi Pembuka CPNS 2026', M, 42.5);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+    doc.text(pdfText(`${INSTANSI_LIST.length} instansi pusat  ·  Ringkasan surat pengumuman resmi TA 2026  ·  ${today}`), M, 66.6, { maxWidth: CW });
+    y = 114;
+
+    const ensure = h => { if (y + h > H - FOOT) { doc.addPage(); y = M; return true; } return false; };
+    const HEAD_H = 28;
+    const header = () => {
+      ensure(HEAD_H + 40);
+      let x = M;
+      doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+      for (const [name, w] of COLS) {
+        doc.setFillColor(...BLUE); doc.rect(x, y, w, HEAD_H, 'FD');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(7.2); doc.setTextColor(255, 255, 255);
+        const hl = doc.splitTextToSize(name, w - 8);
+        doc.text(hl, x + 4, y + (hl.length > 1 ? 11 : 17), { lineHeightFactor: 1.15 });
+        x += w;
+      }
+      y += HEAD_H;
+    };
+    // Logo tiap instansi: dirasterisasi lewat canvas agar bisa dipakai jsPDF.
+    const loadLogo = kode => new Promise(res => {
+      const ext = LOGO_EXT[kode];
+      if (!ext) return res(null);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas'); c.width = c.height = 128;
+          const g = c.getContext('2d');
+          const iw = img.naturalWidth || 128, ih = img.naturalHeight || 128, sc = Math.min(128 / iw, 128 / ih);
+          g.drawImage(img, (128 - iw * sc) / 2, (128 - ih * sc) / 2, iw * sc, ih * sc);
+          res(c.toDataURL('image/png'));
+        } catch { res(null); }
+      };
+      img.onerror = () => res(null);
+      img.src = `assets/logos/${kode}.${ext}`;
+    });
+    const logos = Object.fromEntries(await Promise.all(INSTANSI_LIST.map(async i => [i.kode, await loadLogo(i.kode)])));
+    const LOGO = 22, LOGO_PAD = 30;
+
+    header();
+    INSTANSI_LIST.forEach((ins, i) => {
+      const items = activeData.filter(x => x.instansi_kode === ins.kode);
+      const total = Number.isFinite(ins.total_formasi) ? ins.total_formasi : null;
+      const jenjangs = [...new Set(items.flatMap(x => x.jenjang || []))].filter(j => j !== 'Beragam');
+      const ps = PELAMAR_SUBMIT_BKN[ins.kode];
+      const rp = rasioPesaing(ins.kode);
+      const wrap = (txt, w, size, font, pad = 0) => { doc.setFont('helvetica', font); doc.setFontSize(size); return doc.splitTextToSize(pdfText(txt) || '-', w - 8 - pad); };
+      const cells = [
+        [{ t: String(i + 1), f: 'bold', z: 8, c: GREY }],
+        [{ t: ins.singkatan, f: 'bold', z: 8, c: NAVY }, { t: ins.nama, f: 'normal', z: 7.2, c: GREY }].concat(wikiUrl(ins.kode) ? [{ t: 'Wikipedia (id)', f: 'normal', z: 7, c: BLUE, link: wikiUrl(ins.kode) }] : []),
+        [{ t: ins.nomor_surat || 'tidak tercantum', f: 'normal', z: 7.2, c: NAVY }],
+        [{ t: jenjangs.length ? jenjangs.join(', ') : '-', f: 'normal', z: 7.2, c: NAVY }],
+        [{ t: total !== null ? fmtNum(total) : '-', f: 'bold', z: 8, c: NAVY }],
+        [{ t: ps ? `${fmtNum(ps.pelamar)} / ${fmtNum(ps.submit)}` : '-', f: 'normal', z: 7.4, c: NAVY }],
+        [{ t: rp ? `${fmtNum(rp.total)} / ${fmtNum(rp.submit)} = ${rp.rasio.toFixed(2).replace('.', ',')}` : '-', f: rp ? 'bold' : 'normal', z: 7.4, c: rp ? GREEN : GREY }]
+      ].map((blk, ci) => blk.map(b => ({ ...b, lines: wrap(b.t, COLS[ci][1], b.z, b.f, ci === 1 ? LOGO_PAD : 0) })));
+      const rowH = Math.max(...cells.map(blk => blk.reduce((h, b) => h + b.lines.length * (b.z + 2.2) + 2, 10)), LOGO + 14);
+      if (ensure(rowH)) header();
+      let x = M;
+      doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+      cells.forEach((blk, ci) => {
+        const w = COLS[ci][1];
+        doc.setFillColor(...(ci === 0 || i % 2 ? LIGHT : [255, 255, 255])); doc.rect(x, y, w, rowH, 'FD');
+        const tx = x + 4 + (ci === 1 ? LOGO_PAD : 0);
+        if (ci === 1) {
+          const ly = y + 7;
+          if (logos[ins.kode]) doc.addImage(logos[ins.kode], 'PNG', x + 4, ly, LOGO, LOGO);
+          else {
+            doc.setFillColor(225, 230, 245); doc.roundedRect(x + 4, ly, LOGO, LOGO, 5, 5, 'F');
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...NAVY);
+            doc.text(monoOf(ins.singkatan), x + 4 + LOGO / 2, ly + LOGO / 2 + 2.8, { align: 'center' });
+          }
+        }
+        let ty = y + 8;
+        for (const b of blk) {
+          doc.setFont('helvetica', b.f); doc.setFontSize(b.z); doc.setTextColor(...b.c);
+          ty += b.z;
+          doc.text(b.lines, tx, ty);
+          if (b.link) doc.link(tx - 2, ty - b.z, w - 4 - (ci === 1 ? LOGO_PAD : 0), b.z + 3, { url: b.link });
+          ty += (b.lines.length - 1) * (b.z + 2.2) + 2.2 + 2;
+        }
+        x += w;
+      });
+      y += rowH;
+    });
+
+    // Cara membaca & sumber data
+    y += 14;
+    const bar = title => {
+      ensure(21.7 + 21);
+      doc.setFillColor(...BLUE); doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+      doc.rect(M, y, CW, 21.7, 'FD');
+      doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+      doc.text(pdfText(title), M + 5.7, y + 14);
+      y += 21.7;
+    };
+    const LW = 136, VW = CW - LW;
+    let lastBox = null;
+    const row = (label, value, tone = '') => {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.4);
+      const lines = doc.splitTextToSize(pdfText(value) || '-', VW - 12);
+      const h = Math.max(21, lines.length * 9.66 + 10.5);
+      ensure(h);
+      lastBox = { x: M + LW, y, w: VW, h };
+      const bg = tone === 'warn' ? AMBERBG : LIGHT, fg = tone === 'warn' ? AMBER : NAVY;
+      doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
+      doc.setFillColor(...LIGHT); doc.rect(M, y, LW, h, 'FD');
+      doc.setFillColor(...bg); doc.rect(M + LW, y, VW, h, 'FD');
+      doc.setFont('helvetica', 'bold'); doc.setTextColor(...NAVY);
+      doc.text(doc.splitTextToSize(pdfText(label), LW - 12), M + 5.7, y + 13.5);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(...fg);
+      doc.text(lines, M + LW + 5.7, y + 13.5);
+      y += h;
+    };
+    bar('Cara Membaca Data');
+    row('Pelamar', 'Sudah membuat akun SSCASN, mengisi biodata, dan memilih formasi, tetapi belum tentu menuntaskan pendaftaran.');
+    row('Submit', 'Sudah mengunggah seluruh dokumen dan menekan tombol finalisasi. Angka ini yang mencerminkan jumlah pesaing riil ke tahap seleksi administrasi.');
+    row('Rasio Pesaing', 'Total formasi resmi instansi dibagi jumlah Submit. Makin besar angkanya, persaingan per formasi makin longgar. Hanya tambahan pertimbangan.');
+    row('Sumber Data', 'Nomor surat dan total formasi: surat pengumuman resmi tiap instansi. Pelamar dan Submit: akun Instagram resmi @BKNgoid per 8 Desember 2026 pukul 09.30 WIB, dan terus berubah selama masa pendaftaran.');
+    y += 14;
+    ensure(250);
+    bar('Penafian (Disclaimer)');
+    for (const [l, t, tone, url] of pdfPenafianRows()) {
+      row(l, t, tone);
+      if (url && lastBox) doc.link(lastBox.x, lastBox.y, lastBox.w, lastBox.h, { url });
+    }
+
+    pdfFooter(doc, 'Retrokarir · Sumber: surat pengumuman resmi CPNS 2026 & BKN');
+    doc.save(`retrokarir-daftar-instansi-${today}.pdf`);
+  } catch (err) {
+    showToast(err.message || 'Gagal membuat PDF');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 async function rkDownloadPdf() {
   if (!rkLastResult) return;
   const btn = $('rkPdfBtn');
@@ -3651,7 +4191,7 @@ async function rkDownloadPdf() {
     const W = 595.28, H = 841.89, M = 39.685, CW = W - 2 * M;
     const BLUE = [46, 79, 156], BORD = [222, 227, 242], LIGHT = [245, 247, 252], NAVY = [12, 26, 54];
     const GREEN = [6, 95, 70], GREENBG = [237, 252, 245], AMBER = [180, 83, 9], AMBERBG = [255, 247, 237], GREY = [82, 96, 128];
-    const LW = 136, SW = 42.5, VW = CW - LW - SW, FOOT = 40;
+    const LW = 136, SW = 0, VW = CW - LW - SW, FOOT = 40;
     const today = new Date().toISOString().slice(0, 10);
     let y = 0;
 
@@ -3667,14 +4207,13 @@ async function rkDownloadPdf() {
     const bar = (title, right) => {
       ensure(21.7 + 21);
       doc.setFillColor(...BLUE); doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
-      doc.rect(M, y, VW + LW, 21.7, 'FD'); doc.rect(M + LW + VW, y, SW, 21.7, 'FD');
+      doc.rect(M, y, VW + LW, 21.7, 'FD');
       doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
       doc.text(pdfText(title), M + 5.7, y + 14, { maxWidth: VW + LW - 12 });
-      doc.text(pdfText(right), M + LW + VW + SW / 2, y + 14, { align: 'center' });
+      if (right) doc.text(pdfText(right), M + LW + VW - 8, y + 14, { align: 'right' });
       y += 21.7;
     };
     let lastRowBox = null;
-    const UU_PDP_URL = new URL('sumber/UU-Nomor-27-Tahun-2022-Pelindungan-Data-Pribadi.pdf', document.baseURI).href;
     const row = (label, value, tone = '', src = '') => {
       const txt = pdfText(value) || '-';
       doc.setFont('helvetica', 'normal'); doc.setFontSize(8.4);
@@ -3685,33 +4224,32 @@ async function rkDownloadPdf() {
       const bg = tone === 'ok' ? GREENBG : tone === 'warn' ? AMBERBG : LIGHT;
       const fg = tone === 'ok' ? GREEN : tone === 'warn' ? AMBER : NAVY;
       doc.setDrawColor(...BORD); doc.setLineWidth(0.28);
-      doc.setFillColor(...LIGHT); doc.rect(M, y, LW, h, 'FD'); doc.rect(M + LW + VW, y, SW, h, 'FD');
+      doc.setFillColor(...LIGHT); doc.rect(M, y, LW, h, 'FD');
       doc.setFillColor(...bg); doc.rect(M + LW, y, VW, h, 'FD');
       doc.setFont('helvetica', 'bold'); doc.setTextColor(...NAVY);
       doc.text(doc.splitTextToSize(pdfText(label), LW - 12), M + 5.7, y + 13.5);
       doc.setFont('helvetica', 'normal'); doc.setTextColor(...fg);
       doc.text(lines, M + LW + 5.7, y + 13.5);
-      if (src) { doc.setTextColor(...GREY); doc.setFontSize(7.6); doc.text(pdfText(src), M + LW + VW + SW / 2, y + 13.5, { align: 'center' }); }
       y += h;
     };
     const gap = () => { y += 14; };
 
     // Profil
-    bar('Profil Pelamar', 'Src');
-    row('Nama', profile.nama, '', '[1]');
-    row('Tanggal Lahir', `${profile.tglLahir} (${profile.age} tahun)`, '', '[1]');
-    row('Domisili', profile.domisili, '', '[1]');
-    row('Berkas CV', profile.fileName, '', '[1]');
-    row('Jenjang Terdeteksi', jenjangUser.length ? jenjangUser.join(', ') : 'Tidak terdeteksi dari CV', '', '[2]');
-    row('IPK / Cum Laude', `${fakta.ipk != null ? fakta.ipk.toFixed(2).replace('.', ',') : 'IPK tidak terdeteksi'}  |  ${fakta.cumLaude === true ? 'Cum laude' : 'Bukan cum laude'}`, fakta.cumLaude === true ? 'ok' : '', '[2]');
-    row('Model AI', model || '-', '', '[2]');
-    row('Ringkasan Hasil', jumlahRelevan === 0 ? `Tidak ada formasi yang benar-benar cocok; ${items.length} opsi terdekat ditampilkan (kecocokan rendah)` : `${jumlahRelevan} formasi cocok${items.length > jumlahRelevan ? `, ditambah ${items.length - jumlahRelevan} opsi lain dengan kecocokan lebih rendah` : ''} (maksimal ${batas})`, '', '[2]');
+    bar('Profil Pelamar', '');
+    row('Nama', profile.nama, '');
+    row('Tanggal Lahir', `${profile.tglLahir} (${profile.age} tahun)`, '');
+    row('Domisili', profile.domisili, '');
+    row('Berkas CV', profile.fileName, '');
+    row('Jenjang Terdeteksi', jenjangUser.length ? jenjangUser.join(', ') : 'Tidak terdeteksi dari CV', '');
+    row('IPK / Cum Laude', `${fakta.ipk != null ? fakta.ipk.toFixed(2).replace('.', ',') : 'IPK tidak terdeteksi'}  |  ${fakta.cumLaude === true ? 'Cum laude' : 'Bukan cum laude'}`, fakta.cumLaude === true ? 'ok' : '');
+    row('Model AI', model || '-', '');
+    row('Ringkasan Hasil', jumlahRelevan === 0 ? `Tidak ada formasi yang benar-benar cocok; ${items.length} opsi terdekat ditampilkan (kecocokan rendah)` : `${jumlahRelevan} formasi cocok${items.length > jumlahRelevan ? `, ditambah ${items.length - jumlahRelevan} opsi lain dengan kecocokan lebih rendah` : ''} (maksimal ${batas})`, '');
     row('Tanggal Cetak', today, '', '');
     gap();
 
     // Daftar formasi (tabel seperti di layar; tanpa kolom Bukti Resmi & Syarat Utama,
     // syarat utama ditulis sebagai poin di bawah tiap baris)
-    const COLS = [['Kecocokan', 104], ['Instansi', 72], ['Jabatan & Unit Kerja', 104], ['Kualifikasi Pendidikan', 98], ['Kuota', 56], ['Penempatan & Gaji', 81.9]];
+    const COLS = [['Kecocokan', 104], ['Instansi', 76], ['Jabatan & Unit Kerja', 104], ['Kualifikasi Pendidikan', 94], ['Kuota', 56], ['Penempatan & Gaji', 81.9]];
     const LH = 9.2;
     const tableHeader = () => {
       ensure(22 + 60);
@@ -3737,6 +4275,8 @@ async function rkDownloadPdf() {
       return arr.map((j, i) => [j, i]).sort((a, b) => score(a[0]) - score(b[0]) || a[1] - b[1]).map(x => x[0]);
     };
     const capList = (arr, max) => { const out = []; let used = 0; for (const t of arr) { if (used + t.length > max) { out.push(`(+${arr.length - out.length} lainnya)`); break; } out.push(t); used += t.length; } return out.join(', '); };
+    const logoMap = {};
+    await Promise.all([...new Set(items.map(it => it.item.instansi_kode))].map(async k => { logoMap[k] = await loadLogoDataUrl(k); }));
     bar('Daftar Formasi Hasil Pencocokan', `${items.length}`);
     tableHeader();
     items.forEach(({ item, pct, eligibility, alasan, skor, rendah }) => {
@@ -3751,20 +4291,20 @@ async function rkDownloadPdf() {
           .concat(reasons.map(([l, t, tone]) => ({ t: `- ${t}`, f: 'normal', z: 7.2, c: tone === 'ok' ? GREEN : tone === 'warn' ? AMBER : GREY })))
           .concat(rasioPesaingText(item.instansi_kode) ? [{ t: `Rasio pesaing: ${rasioPesaingText(item.instansi_kode)}`, f: 'bold', z: 7.2, c: BLUE }] : [])
           .concat(alasan ? [{ t: `${alasan}${skor ? ` (pengalaman ${Math.round(skor.pengalaman)}, keahlian ${Math.round(skor.keahlian)})` : ''}`, f: 'normal', z: 7, c: GREY }] : []),
-        [{ t: inst, f: 'bold', z: 8, c: NAVY }, { t: item.instansi_nama, f: 'normal', z: 7.4, c: GREY }],
+        [{ logoFor: item.instansi_kode, fixedH: 22 }, { t: inst, f: 'bold', z: 8, c: NAVY }, { t: item.instansi_nama, f: 'normal', z: 7.4, c: GREY }],
         [{ t: item.jabatan, f: 'bold', z: 8, c: NAVY }, { t: item.unit_kerja, f: 'normal', z: 7.4, c: GREY }],
         [{ t: (item.jenjang || []).join(' / '), f: 'bold', z: 7.6, c: NAVY }, { t: capList(relevantJurusan(item.jurusan), 150), f: 'normal', z: 7.2, c: NAVY }],
         [{ t: fmtKuota(item.kuota), f: 'bold', z: 8, c: NAVY }, { t: item.jenis_formasi, f: 'normal', z: 7.4, c: GREY }],
-        [{ t: item.lokasi_provinsi, f: 'bold', z: 7.6, c: NAVY }, { t: item.lokasi_detail, f: 'normal', z: 7, c: GREY }, { t: fmtGajiRingkas(item.gaji_min, item.gaji_max), f: 'bold', z: 7.6, c: GREEN }]
-      ].map((blk, ci) => blk.map(b => ({ ...b, lines: wrap(b.t, COLS[ci][1], b.z, b.f) })));
-      const heights = blocks.map(blk => blk.reduce((h, b) => h + b.lines.length * (b.z + 2.2) + 2, 10));
+        [{ t: item.lokasi_provinsi, f: 'bold', z: 7.6, c: NAVY }, { t: item.lokasi_detail, f: 'normal', z: 7, c: GREY }, { t: fmtGajiDetail(item.gaji_min, item.gaji_max), f: 'bold', z: 7.6, c: GREEN }]
+      ].map((blk, ci) => blk.map(b => b.fixedH ? b : ({ ...b, lines: wrap(b.t, COLS[ci][1], b.z, b.f) })));
+      const heights = blocks.map(blk => blk.reduce((h, b) => h + (b.fixedH ? b.fixedH : b.lines.length * (b.z + 2.2) + 2), 10));
       const rowH = Math.max(...heights, 30);
 
       // poin syarat utama
       const pts = [];
       pts.push(sy.ipk_min != null ? `IPK minimal ${Number(sy.ipk_min).toFixed(2).replace('.', ',')}` : 'Nilai ijazah (IPK minimal tidak disyaratkan)');
       if (sy.usia_min != null && sy.usia_max != null) pts.push(`Usia ${sy.usia_min}-${sy.usia_max} tahun`);
-      if (sy.toefl_min) pts.push(`Bahasa/TOEFL: ${sy.toefl_min}`);
+      if (bahasaWajib(item)) pts.push(sy.toefl_min ? `Bahasa/TOEFL: ${sy.toefl_min}` : BAHASA_TANPA_MIN);
       if (sy.butuh_str === true) pts.push('Wajib STR aktif');
       if (sy.boleh_menikah === false) pts.push('Belum menikah');
       const seen = new Set();
@@ -3788,6 +4328,11 @@ async function rkDownloadPdf() {
         doc.setFillColor(...(ci === 0 ? LIGHT : [255, 255, 255])); doc.rect(x, y, w, rowH, 'FD');
         let ty = y + 8;
         for (const b of blk) {
+          if (b.fixedH) {
+            const lg = logoMap[b.logoFor];
+            if (lg) doc.addImage(lg, 'PNG', x + 5, ty - 2, 19, 19);
+            ty += b.fixedH; continue;
+          }
           doc.setFont('helvetica', b.f); doc.setFontSize(b.z); doc.setTextColor(...b.c);
           ty += b.z;
           doc.text(b.lines, x + 5, ty);
@@ -3823,53 +4368,35 @@ async function rkDownloadPdf() {
     // Nasihat karir (bila sudah selesai dimuat)
     if (rkAdvice.status === 'ok') {
       const adv = rkAdvice.data, rg = adv.ringkasan || {}, kk = adv.kataKunci || {};
-      bar('Nasihat Karir: Ringkasan & Rekomendasi', 'Src');
-      row('Situasi Sekarang', rg.situasiSekarang, '', '[2]');
-      row('Kelebihan Utama', rg.kelebihanUtama, 'ok', '[2]');
-      row('Perlu Ditambah', rg.yangPerluDitambah, '', '[2]');
-      row('Target 6-12 Bulan', rg.target6Sampai12Bulan, '', '[2]');
-      row('Pesan Penyemangat', rg.pesanPenyemangat, '', '[2]');
+      bar('Nasihat Karir: Ringkasan & Rekomendasi', '');
+      row('Situasi Sekarang', rg.situasiSekarang, '');
+      row('Kelebihan Utama', rg.kelebihanUtama, 'ok');
+      row('Perlu Ditambah', rg.yangPerluDitambah, '');
+      row('Target 6-12 Bulan', rg.target6Sampai12Bulan, '');
+      row('Pesan Penyemangat', rg.pesanPenyemangat, '');
       gap();
-      bar('Nasihat Karir: Kata Kunci & Kursus', 'Src');
+      bar('Nasihat Karir: Kata Kunci & Kursus', '');
       row('Catatan', 'Hanya sebagai nasihat jika Anda ingin mencoba alternatif selain jalur CPNS.', 'warn', '');
-      row('Posisi yang Bisa Dicari', (kk.posisi || []).join(', '), '', '[2]');
-      row('Keahlian yang Disorot', (kk.keahlian || []).join(', '), '', '[2]');
-      (kk.rekomendasiKursus || []).forEach((c, i) => row(`Kursus ${i + 1}`, `${c.platform}: ${c.topik}. ${c.alasan}`, '', '[2]'));
+      row('Posisi yang Bisa Dicari', (kk.posisi || []).join(', '), '');
+      row('Keahlian yang Disorot', (kk.keahlian || []).join(', '), '');
+      (kk.rekomendasiKursus || []).forEach((c, i) => row(`Kursus ${i + 1}`, `${c.platform}: ${c.topik}. ${c.alasan}`, ''));
       gap();
-      bar('Nasihat Karir: Langkah Cepat Minggu Ini', 'Src');
-      (adv.quickWins || []).forEach((q, i) => row(`Langkah ${i + 1} (${q.estimasiWaktu})`, `${q.aksi}. ${q.alasan}`, '', '[2]'));
+      bar('Nasihat Karir: Langkah Cepat Minggu Ini', '');
+      (adv.quickWins || []).forEach((q, i) => row(`Langkah ${i + 1} (${q.estimasiWaktu})`, `${q.aksi}. ${q.alasan}`, ''));
       gap();
     }
-
-    // Sumber
-    bar('Sumber Data', 'No.');
-    row('[1]', 'Data diri yang Anda isi pada formulir Retrokarir dan berkas CV yang diunggah.');
-    row('[2]', 'Penilaian & kelayakan: aturan usia, jenjang, jurusan, lokasi, dan skor Google Gemini terhadap CV Anda.');
-    row('[3]', 'Dokumen resmi pengumuman formasi CPNS 2026 (data formasi Retrokarir).');
 
     // Penafian (selalu ada di PDF)
     gap();
     ensure(250); // jaga agar blok penafian tidak terpecah antar halaman
     bar('Penafian (Disclaimer)', '');
-    row('Independen', 'Retrokarir adalah alat bantu independen dan bukan layanan resmi BKN, SSCASN, maupun instansi pemerintah mana pun.', 'warn');
-    row('Hanya Estimasi', 'Hasil pencocokan adalah estimasi dan tidak menjamin kelulusan, kelayakan administrasi, ataupun penerimaan. Keputusan akhir ada pada panitia seleksi.', 'warn');
-    row('Penilaian AI', 'AI dapat keliru menilai atau salah membaca CV. Periksa kembali syarat jurusan, usia, IPK, dan dokumen yang diminta.');
-    row('Sumber Formasi', 'Data formasi bersumber dari dokumen pengumuman dan dapat berubah atau memuat kekeliruan. Rujuk sscasn.bkn.go.id dan pengumuman resmi instansi sebelum mendaftar.');
-    row('Data Pribadi', 'Retrokarir berkomitmen mematuhi UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP): minimisasi data, tanpa penyimpanan CV dan hasil analisis di server, serta pemrosesan atas tindakan Anda. Pemrosesan oleh Google Gemini mengikuti kebijakan privasi Google.');
-    row('Dasar Hukum', 'Teks resmi UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (salinan PDF dari peraturan.bpk.go.id): ' + UU_PDP_URL);
-    if (lastRowBox) doc.link(lastRowBox.x, lastRowBox.y, lastRowBox.w, lastRowBox.h, { url: UU_PDP_URL });
-    row('Nasihat Karir', 'Nasihat karir bersifat umum dan tidak menggantikan konsultasi profesional.');
-    row('Tanggung Jawab', 'Pengguna bertanggung jawab atas kebenaran data yang diisi serta pemakaian API key dan kuota Gemini miliknya sendiri.');
+    for (const [l, t, tone, url] of pdfPenafianRows()) {
+      row(l, t, tone);
+      if (url && lastRowBox) doc.link(lastRowBox.x, lastRowBox.y, lastRowBox.w, lastRowBox.h, { url });
+    }
 
     // Footer semua halaman
-    const n = doc.getNumberOfPages();
-    for (let pg = 1; pg <= n; pg++) {
-      doc.setPage(pg);
-      doc.setDrawColor(...BORD); doc.setLineWidth(0.5); doc.line(M, H - 30, W - M, H - 30);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...GREY);
-      doc.text(`Page ${pg} of ${n}`, M, H - 18);
-      doc.text('Retrokarir · Sumber: dokumen resmi CPNS 2026 & Google Gemini', W - M, H - 18, { align: 'right' });
-    }
+    pdfFooter(doc, 'Retrokarir · Sumber: dokumen resmi CPNS 2026 & Google Gemini');
     doc.save(`retrokarir-hasil-${today}.pdf`);
   } catch (err) {
     showToast(err.message || 'Gagal membuat PDF');
