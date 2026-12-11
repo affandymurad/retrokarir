@@ -298,10 +298,11 @@ export function preselectCandidates(formasiList, { age, domisili, bersediaNasion
   if (cumLaude) special.push('Cumlaude');
   if (disabilitas) special.push('Disabilitas');
   if (facts.papua) special.push('Putra-Putri Papua');
-  const slots = Math.max(1, Math.floor(limit / 3));
+  // Cumlaude yang dicentang diprioritaskan: mendapat jatah lebih besar (sekitar 60% slot).
+  const slotsFor = jenis => (jenis === 'Cumlaude' ? Math.max(1, Math.ceil(limit * 0.6)) : Math.max(1, Math.floor(limit / 3)));
   const keep = new Set();
   for (const jenis of special) {
-    scored.filter(x => x.formasi.jenis_formasi === jenis).slice(0, slots).forEach(x => keep.add(x));
+    scored.filter(x => x.formasi.jenis_formasi === jenis).slice(0, slotsFor(jenis)).forEach(x => keep.add(x));
   }
   for (const x of scored) { if (keep.size >= limit) break; keep.add(x); }
   return scored.filter(x => keep.has(x)).slice(0, limit);
@@ -405,9 +406,11 @@ export function filterRelevant(scored, minScore = 40) {
 
 // Hasil yang relevan ditampilkan lebih dulu; sisanya (kecocokan kurang) tetap
 // ditampilkan sebagai opsi lain, ditandai `rendah`, sampai maksimal `limit`.
-export function pickResults(scored, minScore = 40, limit = 10) {
+export function pickResults(scored, minScore = 40, limit = 10, prioritasJenis = []) {
   const all = [...(scored || [])].sort((a, b) => b.skor.akhir - a.skor.akhir);
-  const relevant = filterRelevant(all, minScore);
+  // Jenis yang diprioritaskan (mis. Cumlaude yang dicentang) tampil lebih dulu di antara yang relevan.
+  const pri = r => (prioritasJenis.includes(r.formasi.jenis_formasi) ? 0 : 1);
+  const relevant = filterRelevant(all, minScore).sort((a, b) => pri(a) - pri(b) || b.skor.akhir - a.skor.akhir);
   const isRel = new Set(relevant);
   const others = all.filter(r => !isRel.has(r)).map(r => ({ ...r, rendah: true }));
   const data = [...relevant, ...others].slice(0, limit);

@@ -8,6 +8,7 @@ import { looksLikeCv as looksLikeCvShared, compactCvText as compactCvTextShared,
 import { getFormasiData } from './formasiData.js';
 import { computeAge, preselectCandidates, detectJenjang, detectJurusanTokens, detectFacts, pickResults } from './matching.js';
 import { scoreCandidatesWithGemini } from './geminiMatching.js';
+import { generateCareerAdvice } from './careerAdvice.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -717,9 +718,9 @@ app.post('/api/analyze', upload.single('cv'), async (req, res) => {
 });
 
 const MAX_PDF_PAGES_MATCHING = Number(process.env.MAX_PDF_PAGES_MATCHING || 6);
-const PRESELECT_LIMIT = Number(process.env.MATCHING_PRESELECT_LIMIT || 20);
+const PRESELECT_LIMIT = Number(process.env.MATCHING_PRESELECT_LIMIT || 5);
 const MIN_SCORE = Number(process.env.MATCHING_MIN_SCORE || 40);
-const RESULT_LIMIT = Number(process.env.MATCHING_RESULT_LIMIT || 20);
+const RESULT_LIMIT = Number(process.env.MATCHING_RESULT_LIMIT || 5);
 
 function normalizeMatchingProfile(raw) {
   const p = raw || {};
@@ -801,7 +802,7 @@ app.post('/api/match-formasi', upload.single('cv'), async (req, res) => {
 
     const { data: scored, modelName } = await scoreCandidatesWithGemini(cvText, candidates, req.get('x-gemini-key')?.trim());
     console.log('[matching] skor:', scored.map(r => `${r.formasi.jabatan.slice(0, 30)}=${r.skor.pengalaman}/${r.skor.keahlian}/${r.skor.akhir}`).join(' | '));
-    return res.json({ success: true, age, ...pickResults(scored, MIN_SCORE, RESULT_LIMIT), model: modelName, jenjangTerdeteksi: detectJenjang(cvText), fakta: detectFacts(cvText, { domisili: profile.domisili, disabilitas: profile.penyandangDisabilitas, cumLaude: profile.cumLaude, pernahMenikah: profile.pernahMenikah, sertifikatBahasa: profile.sertifikatBahasa }), jurusanTerdeteksi: [...detectJurusanTokens(cvText)].slice(0, 12) });
+    return res.json({ success: true, age, ...pickResults(scored, MIN_SCORE, RESULT_LIMIT, profile.cumLaude ? ['Cumlaude'] : []), model: modelName, batas: RESULT_LIMIT, jenjangTerdeteksi: detectJenjang(cvText), fakta: detectFacts(cvText, { domisili: profile.domisili, disabilitas: profile.penyandangDisabilitas, cumLaude: profile.cumLaude, pernahMenikah: profile.pernahMenikah, sertifikatBahasa: profile.sertifikatBahasa }), jurusanTerdeteksi: [...detectJurusanTokens(cvText)].slice(0, 12) });
   } catch (err) {
     console.error('Error:', err);
     const raw = err.message || 'Terjadi kesalahan server';
@@ -814,6 +815,35 @@ app.post('/api/match-formasi', upload.single('cv'), async (req, res) => {
     const clean = raw.split('\n')[0].trim().replace(/\s+/g, ' ');
     const friendly = clean.length > 200 ? `${clean.slice(0, 200)}...` : clean;
     return res.status(500).json({ error: friendly });
+  }
+});
+
+app.post('/api/career-advice', upload.none(), async (req, res) => {
+  res.setHeader('X-Data-Policy', 'no-storage');
+  try {
+    const cvText = compactCvTextShared(typeof req.body.cvText === 'string' ? req.body.cvText.trim() : '');
+    if (!cvText || cvText.length < 50) {
+      return res.status(400).json({ error: 'Teks CV terlalu singkat.', code: 'CV_TEXT_TOO_SHORT' });
+    }
+    if (!req.body.userData) return res.status(400).json({ error: 'userData wajib diisi' });
+    const p = typeof req.body.userData === 'string' ? JSON.parse(req.body.userData) : req.body.userData;
+    if (!p.fullName || !p.birthDate || !p.domisili) {
+      return res.status(400).json({ error: 'userData wajib memuat fullName, birthDate, dan domisili' });
+    }
+    const { data, modelName } = await generateCareerAdvice(
+      cvText,
+      { fullName: p.fullName, birthDate: p.birthDate, domisili: p.domisili },
+      req.get('x-gemini-key')?.trim()
+    );
+    return res.json({ success: true, data, model: modelName });
+  } catch (err) {
+    console.error('career-advice error:', err);
+    const raw = err.message || 'Terjadi kesalahan server';
+    if (raw.toLowerCase().includes('terlalu lama')) {
+      return res.status(504).json({ error: 'Nasihat karir terlalu lama diproses. Ulangi beberapa saat lagi.', code: 'AI_TIMEOUT' });
+    }
+    const clean = raw.split('\n')[0].trim().replace(/\s+/g, ' ');
+    return res.status(500).json({ error: clean.length > 200 ? `${clean.slice(0, 200)}...` : clean });
   }
 });
 

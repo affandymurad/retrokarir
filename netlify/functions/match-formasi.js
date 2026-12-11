@@ -15,9 +15,9 @@ const CORS_HEADERS = {
 };
 
 const MAX_PDF_PAGES = Number(process.env.MAX_PDF_PAGES_MATCHING || 6);
-const PRESELECT_LIMIT = Number(process.env.MATCHING_PRESELECT_LIMIT || 20);
+const PRESELECT_LIMIT = Number(process.env.MATCHING_PRESELECT_LIMIT || 5);
 const MIN_SCORE = Number(process.env.MATCHING_MIN_SCORE || 40);
-const RESULT_LIMIT = Number(process.env.MATCHING_RESULT_LIMIT || 20);
+const RESULT_LIMIT = Number(process.env.MATCHING_RESULT_LIMIT || 5);
 
 function normalizeProfile(raw) {
   const p = raw || {};
@@ -147,7 +147,7 @@ export const handler = async event => {
     return {
       statusCode: 200,
       headers: CORS_HEADERS,
-      body: JSON.stringify({ success: true, age, ...pickResults(scored, MIN_SCORE, RESULT_LIMIT), model: modelName, jenjangTerdeteksi: detectJenjang(cvText), fakta: detectFacts(cvText, { domisili: profile.domisili, disabilitas: profile.penyandangDisabilitas, cumLaude: profile.cumLaude, pernahMenikah: profile.pernahMenikah, sertifikatBahasa: profile.sertifikatBahasa }), jurusanTerdeteksi: [...detectJurusanTokens(cvText)].slice(0, 12) }),
+      body: JSON.stringify({ success: true, age, ...pickResults(scored, MIN_SCORE, RESULT_LIMIT, profile.cumLaude ? ['Cumlaude'] : []), model: modelName, batas: RESULT_LIMIT, jenjangTerdeteksi: detectJenjang(cvText), fakta: detectFacts(cvText, { domisili: profile.domisili, disabilitas: profile.penyandangDisabilitas, cumLaude: profile.cumLaude, pernahMenikah: profile.pernahMenikah, sertifikatBahasa: profile.sertifikatBahasa }), jurusanTerdeteksi: [...detectJurusanTokens(cvText)].slice(0, 12) }),
     };
   } catch (err) {
     console.error('match-formasi error:', err);

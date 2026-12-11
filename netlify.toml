@@ -21,6 +21,9 @@
 [functions."match-formasi"]
   timeout = 26
 
+[functions."career-advice"]
+  timeout = 26
+
 [[redirects]]
   from   = "/api/analyze"
   to     = "/.netlify/functions/analyze"
@@ -30,6 +33,12 @@
 [[redirects]]
   from   = "/api/match-formasi"
   to     = "/.netlify/functions/match-formasi"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/api/career-advice"
+  to     = "/.netlify/functions/career-advice"
   status = 200
   force  = true
 
