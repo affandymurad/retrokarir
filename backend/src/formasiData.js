@@ -2,7 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// Di bundle CommonJS (Netlify Functions) `import.meta` kosong, jadi lokasi modul tidak
+// selalu diketahui; data dicari di beberapa lokasi kandidat (lihat loadFromLocalFile).
+let __dirname = '';
+try { __dirname = path.dirname(fileURLToPath(import.meta.url)); } catch { __dirname = ''; }
 
 // Sumber dataset: untuk sekarang dibaca dari file lokal (hasil pruning dari
 // LacakFormasi CPNS 2026, lihat cpns2026/scripts pruning). Arsitektur yang
@@ -10,7 +13,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // dan di-fetch sekali saat cold start, bukan ikut ter-bundle ke paket function —
 // ganti FORMASI_SOURCE_URL di bawah begitu file sudah di-push ke GitHub.
 const FORMASI_SOURCE_URL = process.env.FORMASI_SOURCE_URL || '';
-const LOCAL_FALLBACK_PATH = path.join(__dirname, '..', '..', 'data', 'formasi-retrokarir.json');
+const DATA_FILE = 'formasi-retrokarir.json';
+const LOCAL_CANDIDATES = [
+  __dirname && path.join(__dirname, '..', '..', 'data', DATA_FILE),            // server lokal / Express
+  process.env.LAMBDA_TASK_ROOT && path.join(process.env.LAMBDA_TASK_ROOT, 'data', DATA_FILE), // Netlify Function
+  path.join(process.cwd(), 'data', DATA_FILE),
+  path.join(process.cwd(), '..', 'data', DATA_FILE),
+].filter(Boolean);
 
 let cachedData = null;
 let cachedAt = 0;
@@ -23,8 +32,11 @@ async function loadFromUrl(url) {
 }
 
 async function loadFromLocalFile() {
-  const raw = await readFile(LOCAL_FALLBACK_PATH, 'utf8');
-  return JSON.parse(raw);
+  let lastErr;
+  for (const file of LOCAL_CANDIDATES) {
+    try { return JSON.parse(await readFile(file, 'utf8')); } catch (err) { lastErr = err; }
+  }
+  throw new Error(`Dataset formasi tidak ditemukan (${lastErr && lastErr.message})`);
 }
 
 // Mengembalikan array formasi (sudah dipangkas), dengan cache in-memory per

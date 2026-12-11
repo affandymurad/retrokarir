@@ -121,7 +121,7 @@ const EN_ID = {
   architecture: 'arsitektur', chemistry: 'kimia', physics: 'fisika', biology: 'biologi',
   environmental: 'lingkungan', telecommunication: 'telekomunikasi', geodesy: 'geodesi',
   pharmacy: 'farmasi', education: 'pendidikan', english: 'inggris', government: 'pemerintahan',
-  informatics: 'informatika', software: 'perangkat', network: 'jaringan', networks: 'jaringan',
+  software: 'perangkat', network: 'jaringan', networks: 'jaringan',
   literature: 'sastra', language: 'bahasa', languages: 'bahasa', sociology: 'sosiologi',
   anthropology: 'antropologi', politics: 'politik', political: 'politik', international: 'internasional',
   relations: 'hubungan', tourism: 'pariwisata', hospitality: 'perhotelan', marketing: 'pemasaran',
@@ -131,11 +131,11 @@ const EN_ID = {
   nutrition: 'gizi', epidemiology: 'epidemiologi', biotechnology: 'bioteknologi', geology: 'geologi',
   mining: 'pertambangan', petroleum: 'perminyakan', aerospace: 'penerbangan', naval: 'perkapalan',
   urban: 'perkotaan', regional: 'wilayah', planning: 'perencanaan', development: 'pembangunan',
-  library: 'perpustakaan', archive: 'kearsipan', psychology: 'psikologi', theology: 'teologi',
-  islamic: 'islam', religion: 'agama', sharia: 'syariah', physics: 'fisika', geography: 'geografi',
-  logistics: 'logistik', transportation: 'transportasi', electrical: 'elektro', mechatronics: 'mekatronika',
+  library: 'perpustakaan', archive: 'kearsipan', theology: 'teologi',
+  islamic: 'islam', religion: 'agama', sharia: 'syariah', geography: 'geografi',
+  logistics: 'logistik', transportation: 'transportasi', mechatronics: 'mekatronika',
   robotics: 'robotika', multimedia: 'multimedia', design: 'desain', art: 'seni', arts: 'seni',
-  journalism: 'jurnalistik', accounting: 'akuntansi', actuarial: 'aktuaria', datascience: 'data',
+  journalism: 'jurnalistik', actuarial: 'aktuaria', datascience: 'data',
 };
 const VOCAB_CACHE = new WeakMap();
 function datasetVocab(formasiList) {

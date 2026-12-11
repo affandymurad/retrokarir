@@ -9,3 +9,6 @@ coverage/
 
 # backup lokal data formasi
 public/data/formasi-full-bak.json
+
+# Local Netlify folder
+.netlify
