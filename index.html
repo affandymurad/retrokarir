@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="theme-color" content="#3b82f6">
+<meta name="theme-color" content="#0f766e">
 <link rel="canonical" href="https://retrokarir.netlify.app/">
 <meta name="description" content="Cocokkan CV Anda dengan ribuan formasi CPNS 2026 di 23 instansi pusat, lengkap dengan bukti PDF resmi dan nasihat karir. Gratis, data tidak disimpan.">
 <meta property="og:site_name" content="Retrokarir">
@@ -30,26 +30,26 @@
 <script>try{var p=JSON.parse(localStorage.getItem("lacakformasi.prefs.v1"));if(p&&(p.theme==="light"||p.theme==="dark"))document.documentElement.setAttribute("data-theme",p.theme)}catch(e){}</script>
 <style>
 :root{
-  --bg:#f3f5f9; --card:#fff; --ink:#111827; --muted:#6b7280; --line:#e6e8ee; --soft:#f7f8fb;
-  --primary:#1f6feb; --on-primary:#fff; --primary-soft:#e8f1ff;
-  --green:#15803d; --green-soft:#e6f6ec; --red:#dc2626; --warn:#b45309;
-  --new-row:#f1f6ff; --shadow:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.04);
+  --bg:#f4f7f6; --card:#fff; --ink:#10201e; --muted:#5f716e; --line:#dce5e2; --soft:#f6f9f8;
+  --primary:#0f766e; --on-primary:#fff; --primary-soft:#e3f2ef;
+  --green:#15803d; --green-soft:#e7f6ec; --red:#dc2626; --warn:#b45309;
+  --new-row:#eef7f5; --shadow:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.04);
   --radius:14px;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#0d1117; --card:#151a22; --ink:#e6edf3; --muted:#8b95a3; --line:#262d38; --soft:#1a212b;
-  --primary:#58a6ff; --on-primary:#06101f; --primary-soft:#12284a;
+  --bg:#0c1413; --card:#131d1c; --ink:#e4efed; --muted:#8aa09c; --line:#24342f; --soft:#182524;
+  --primary:#2dd4bf; --on-primary:#04201d; --primary-soft:#0f2e2b;
   --green:#4ac26b; --green-soft:#12301d; --red:#ff7b72; --warn:#fbbf24;
-  --new-row:#132238; --shadow:none;
+  --new-row:#10262a; --shadow:none;
   color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0d1117; --card:#151a22; --ink:#e6edf3; --muted:#8b95a3; --line:#262d38; --soft:#1a212b;
-    --primary:#58a6ff; --on-primary:#06101f; --primary-soft:#12284a;
+    --bg:#0c1413; --card:#131d1c; --ink:#e4efed; --muted:#8aa09c; --line:#24342f; --soft:#182524;
+    --primary:#2dd4bf; --on-primary:#04201d; --primary-soft:#0f2e2b;
     --green:#4ac26b; --green-soft:#12301d; --red:#ff7b72; --warn:#fbbf24;
-    --new-row:#132238; --shadow:none;
+    --new-row:#10262a; --shadow:none;
     color-scheme:dark;
   }
 }
@@ -369,7 +369,7 @@ tbody tr.row:hover .ttl{color:var(--primary)}
 .rk-linkcard small{display:block;font-size:11.5px;color:var(--muted)}
 @media(max-width:700px){.rk-links{grid-template-columns:1fr}}
 .rk-maker{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.rk-maker-av{flex:none;width:44px;height:44px;border-radius:12px;background:#3b82f6;color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+.rk-maker-av{flex:none;width:44px;height:44px;border-radius:12px;background:#0f766e;color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
 .rk-maker-name{font-weight:800;color:var(--ink);font-size:14px;margin-bottom:3px}
 .rk-maker-body p{margin:0 0 8px!important}
 .rk-maker-link{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--primary);text-decoration:none}
@@ -487,6 +487,24 @@ body:has(dialog[open]){overflow:hidden}
 .cal-dot{display:inline-block;width:8px;height:8px;border-radius:999px;background:var(--green);box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent);animation:cal-pulse 1.8s infinite}
 @keyframes cal-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .cal-chevron{color:var(--muted);flex:none}
+.calendar-banner{margin:10px 0;padding:6px 12px;gap:10px;border-radius:10px}
+.calendar-banner:hover{border-color:var(--primary)}
+.cal-icon{width:28px;height:28px;border-radius:8px}
+.cal-icon svg{width:15px;height:15px}
+.cal-text{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.cal-title{font-size:11.5px;white-space:nowrap}
+.cal-current{margin-top:0;font-size:13px}
+.cal-clock{display:none}
+.cal-chevron svg{width:16px;height:16px}
+.projects.collapsed{max-height:38px;overflow:hidden}
+.proj-toggle{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:4px 10px;border:0;background:none;color:var(--primary);font-weight:600;font-size:13px}
+.proj-toggle:hover{text-decoration:underline}
+.rk-more{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.rk-more>summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:13px;color:var(--primary);list-style:none}
+.rk-more>summary::-webkit-details-marker{display:none}
+.rk-more>summary::before{content:"▸";display:inline-block;margin-inline-end:6px;transition:transform .15s}
+.rk-more[open]>summary::before{transform:rotate(90deg)}
+.rk-more-body{padding:0 12px 12px}
 .jadwal-active-row{background:var(--primary-soft)}
 .jadwal-active-row td{color:var(--primary);font-weight:700}
 .jadwal-date-cell{font-size:14.5px;font-weight:700;color:var(--ink)}
@@ -543,6 +561,20 @@ body:has(dialog[open]){overflow:hidden}
   .pg{min-width:42px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* tabel: hierarki lebih jelas */
+thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+tbody td{padding:14px 12px}
+tbody tr:nth-child(even){background:transparent}
+tbody tr.row:nth-child(even):hover{background:color-mix(in srgb,var(--primary) 7%,var(--card))}
+#formasiTbl .inst-name-row .sub{display:none}
+#formasiTbl .col-jabatan .ttl{font-size:14.5px}
+#formasiTbl .col-jabatan .sub,#formasiTbl .col-lokasi .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.jurusan-list{-webkit-line-clamp:2}
+.kuota-num{font-size:17px;font-weight:800;color:var(--primary)}
+.gaji-txt{color:var(--ink);font-weight:600}
+.btn-pdf{border-color:transparent;background:var(--primary-soft);color:var(--primary)}
+.btn-pdf svg{color:currentColor}
+.btn-pdf:hover{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 </style>
 </head>
 <body>
@@ -551,7 +583,7 @@ body:has(dialog[open]){overflow:hidden}
   <div class="topbar-inner">
     <div class="brand">
       <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#3b82f6"/>
+        <rect width="32" height="32" rx="8" fill="#0f766e"/>
         <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="900" fill="#ffffff" letter-spacing="-0.5">R</text>
       </svg>
       <span>Retrokarir</span>
@@ -633,7 +665,8 @@ body:has(dialog[open]){overflow:hidden}
     <span id="aboutText">Telusuri kebutuhan jabatan, kualifikasi pendidikan, penempatan, dan bukti sumber resmi CPNS TA 2026. Data merupakan ringkasan/contoh resmi per instansi — lihat lampiran asli untuk rincian penuh.</span>
   </p>
 
-  <div class="projects" id="instansiChips" role="radiogroup" aria-label="Filter cepat instansi"></div>
+  <div class="projects collapsed" id="instansiChips" role="radiogroup" aria-label="Filter cepat instansi"></div>
+  <button type="button" class="proj-toggle" id="projToggle" aria-expanded="false" aria-controls="instansiChips">Tampilkan semua instansi ▾</button>
 
   <!-- KARTU UTAMA: SEMUA FORMASI & FORMASI TERSIMPAN -->
   <section class="card" id="mainCard">
@@ -889,6 +922,7 @@ body:has(dialog[open]){overflow:hidden}
             </div>
             <span class="rk-key-hint" id="rkKeyStatus" role="status" aria-live="polite"></span>
           </label>
+          <details class="rk-more"><summary>Cara dapat API key, alasan, dan privasi data</summary><div class="rk-more-body">
           <div class="rk-key-hint">
             Belum punya? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Buat API key gratis di Google AI Studio</a>.
             Disimpan lokal di browser ini saja, hanya diteruskan ke Google Gemini untuk pengecekan dan analisis CV, dan tidak disimpan di server.
@@ -911,6 +945,7 @@ body:has(dialog[open]){overflow:hidden}
               <li><strong>Pihak pemroses:</strong> pemrosesan oleh Google Gemini mengikuti ketentuan dan kebijakan privasi Google.</li>
             </ul>
           </div>
+          </div></details>
         </div>
 
         <div class="rk-grid">
@@ -2791,7 +2826,7 @@ function render() {
   $('instansiCard').hidden = !isInstansi;
   $('compareCard').hidden = !isCompare;
   $('retrokarirCard').hidden = !isRk;
-  $('instansiChips').hidden = isRk;
+  $('instansiChips').hidden = isRk; $('projToggle').hidden = isRk;
 
   if (state.tab === 'instansi') {
     $('aboutText').textContent = 'Ringkasan 23 instansi pusat pembuka seleksi CPNS Tahun Anggaran 2026 beserta nomor surat pengumuman resmi (sesuai dokumen PDF yang tersedia). Klik “Lihat Formasi” untuk menyaring lowongan instansi terkait.';
@@ -3105,6 +3140,11 @@ $('topSavedBtn').addEventListener('click', () => {
   render();
 });
 
+$('projToggle').addEventListener('click', () => {
+  const c = $('instansiChips').classList.toggle('collapsed');
+  $('projToggle').setAttribute('aria-expanded', String(!c));
+  $('projToggle').textContent = c ? 'Tampilkan semua instansi ▾' : 'Ringkas ▴';
+});
 $('instansiChips').addEventListener('click', e => {
   const more = e.target.closest('#moreInstansiChip');
   if (more) {
