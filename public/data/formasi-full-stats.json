@@ -1,127 +1,155 @@
 {
  "kemenkeu": {
   "status": "parsed",
-  "jumlah_baris": 13,
+  "jumlah_baris": 158,
   "total_kuota": 1915,
   "perbandingan_resmi": 1915,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemenham": {
   "status": "parsed",
-  "jumlah_baris": 15,
+  "jumlah_baris": 16,
   "total_kuota": 1000,
   "perbandingan_resmi": 1000,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemenkop": {
   "status": "parsed",
-  "jumlah_baris": 33,
+  "jumlah_baris": 274,
   "total_kuota": 986,
   "perbandingan_resmi": 986,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemdiktisaintek": {
   "status": "parsed",
-  "jumlah_baris": 6677,
-  "total_kuota": 10244,
+  "jumlah_baris": 7254,
+  "total_kuota": 10456,
   "perbandingan_resmi": 10456,
-  "persen_dari_resmi": 98.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemenhut": {
   "status": "parsed",
-  "jumlah_baris": 3250,
+  "jumlah_baris": 3782,
   "total_kuota": 70000,
   "perbandingan_resmi": 70000,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "bgn": {
   "status": "parsed",
-  "jumlah_baris": 509,
-  "total_kuota": 1651,
+  "jumlah_baris": 552,
+  "total_kuota": 1618,
   "perbandingan_resmi": 1618,
-  "persen_dari_resmi": 102.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemenag": {
   "status": "parsed",
   "jumlah_baris": 2319,
-  "total_kuota": 5840
+  "total_kuota": 5840,
+  "perbandingan_resmi": 5840,
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemenkum": {
   "status": "parsed",
-  "jumlah_baris": 45,
+  "jumlah_baris": 53,
   "total_kuota": 1297,
   "perbandingan_resmi": 1297,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kejaksaan": {
   "status": "parsed",
-  "jumlah_baris": 17,
-  "total_kuota": 1530
+  "jumlah_baris": 30,
+  "total_kuota": 1660,
+  "perbandingan_resmi": 1660,
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemenimipas": {
   "status": "parsed",
-  "jumlah_baris": 81,
-  "total_kuota": 10192,
+  "jumlah_baris": 206,
+  "total_kuota": 10629,
   "perbandingan_resmi": 10629,
-  "persen_dari_resmi": 95.9
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kkp": {
   "status": "parsed",
-  "jumlah_baris": 29,
-  "total_kuota": 861
+  "jumlah_baris": 606,
+  "total_kuota": 2132,
+  "perbandingan_resmi": 2132,
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "bpk": {
   "status": "parsed",
-  "jumlah_baris": 234,
+  "jumlah_baris": 51,
   "total_kuota": 952,
   "perbandingan_resmi": 952,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "bps": {
   "status": "parsed",
-  "jumlah_baris": 6,
+  "jumlah_baris": 135,
   "total_kuota": 7285,
   "perbandingan_resmi": 7285,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemendikdasmen": {
   "status": "parsed",
   "jumlah_baris": 1229,
   "total_kuota": 3187,
   "perbandingan_resmi": 3187,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "bkkbn": {
   "status": "parsed",
   "jumlah_baris": 173,
   "total_kuota": 1049,
   "perbandingan_resmi": 1049,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "mahkamahagung": {
   "status": "parsed",
   "jumlah_baris": 22,
   "total_kuota": 4430,
   "perbandingan_resmi": 4430,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "polri": {
   "status": "parsed",
-  "jumlah_baris": 597,
-  "total_kuota": 742,
-  "catatan": "Total resmi tidak dinyatakan dalam dokumen; 742 formasi adalah yang berhasil diparsing dari ~600 baris tabel lampiran A (CPNS/PNS di lingkungan Polri, bukan rekrutmen Bintara/Akpol)."
+  "jumlah_baris": 633,
+  "total_kuota": 750,
+  "perbandingan_resmi": 750,
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "bin": {
   "status": "parsed",
   "jumlah_baris": 202,
   "total_kuota": 300,
-  "sumber": "sscasn.bkn.go.id (portal resmi BKN, bukan PDF - PDF lampiran BIN rusak/OCR)"
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)",
+  "perbandingan_resmi": 300,
+  "persen_dari_resmi": 100.0
  },
  "bssn": {
-  "status": "belum_dikerjakan",
-  "jumlah_baris": 0,
-  "total_kuota": 0,
-  "catatan": "Struktur tabel sudah diidentifikasi tapi parser belum diselesaikan/divalidasi."
+  "status": "parsed",
+  "jumlah_baris": 2,
+  "total_kuota": 200,
+  "perbandingan_resmi": 200,
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemenkes": {
   "status": "parsed",
@@ -129,7 +157,7 @@
   "total_kuota": 12612,
   "perbandingan_resmi": 12612,
   "persen_dari_resmi": 100.0,
-  "sumber": "casn.kemkes.go.id (scrape web, bukan PDF)"
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kementan": {
   "status": "parsed",
@@ -137,18 +165,22 @@
   "total_kuota": 2364,
   "perbandingan_resmi": 2364,
   "persen_dari_resmi": 100.0,
-  "sumber": "casn.pertanian.go.id (scrape web, bukan PDF)"
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "bpkp": {
   "status": "parsed",
-  "jumlah_baris": 554,
+  "jumlah_baris": 27,
   "total_kuota": 2007,
   "perbandingan_resmi": 2007,
-  "persen_dari_resmi": 100.0
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  },
  "kemenlu": {
   "status": "parsed",
   "jumlah_baris": 24,
-  "total_kuota": 285
+  "total_kuota": 285,
+  "perbandingan_resmi": 285,
+  "persen_dari_resmi": 100.0,
+  "sumber": "sscasn.bkn.go.id (API portal resmi BKN, per 17 Desember 2026)"
  }
 }
