@@ -2729,6 +2729,12 @@ function rasioPesaing(kode) {
   if (!ps || !total || !ps.submit) return null;
   return { total, submit: ps.submit, rasio: total / ps.submit };
 }
+function badgePersainganHtml(kode, style = '') {
+  const r = rasioPesaing(kode);
+  if (!r) return '';
+  const t = tingkatPersaingan(r.submit / r.total);
+  return `<span class="skb-badge ${t.cls}" style="${style}" title="Rata-rata ${t.perKursi} Submit untuk setiap 1 kursi formasi di instansi ini">${t.label} · ${t.perKursi}:1</span>`;
+}
 function rasioPesaingText(kode) {
   const r = rasioPesaing(kode);
   return r ? `${fmtNum(r.total)} / ${fmtNum(r.submit)} = ${r.rasio.toFixed(2).replace('.', ',')}` : null;
@@ -4533,7 +4539,7 @@ function rkRenderResults(profile, result) {
       <td class="col-cocok">
         <div class="rk-match-pct ${tierOf(pct)}" style="--pct:${pct}"><div class="rk-match-pct-inner">${pct}%</div></div>
         <div style="margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:5px">${rendah ? '<span class="rk-eligible bad">Kecocokan rendah</span>' : ''}${rkEligibilityBadgeHtml(eligibility)}${rkReasonBadgesHtml(item, jenjangUser, domUser, nasUser)}</div>
-        ${rasioPesaingText(item.instansi_kode) ? `<div class="rk-rasio" title="Total formasi resmi instansi dibagi jumlah pelamar yang sudah submit (dari tab Daftar Instansi)">Rasio pesaing: <strong>${rasioPesaingText(item.instansi_kode)}</strong></div>` : ''}
+        ${rasioPesaingText(item.instansi_kode) ? `<div class="rk-rasio" title="Total formasi resmi instansi dibagi jumlah pelamar yang sudah submit (dari tab Daftar Instansi)">Rasio pesaing: <strong>${rasioPesaingText(item.instansi_kode)}</strong> ${badgePersainganHtml(item.instansi_kode, 'margin-inline-start:6px')}</div>` : ''}
         ${alasan ? `<div class="sub" style="margin-top:8px">${esc(alasan)}${skor ? ` <span style="opacity:.8">(pengalaman ${Math.round(skor.pengalaman)} · keahlian ${Math.round(skor.keahlian)})</span>` : ''}</div>` : ''}
       </td>
       ${formasiCellsHtml(item)}
