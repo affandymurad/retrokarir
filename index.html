@@ -208,6 +208,9 @@ tbody tr.row:hover .ttl{color:var(--primary)}
 .skb-st-verified{background:var(--green-soft);color:var(--green)}
 .skb-st-partial{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn)}
 .skb-st-notfound{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.skb-badge-up{background:color-mix(in srgb,var(--green,#16a34a) 14%,var(--card));color:var(--green,#16a34a)}
+.skb-badge-warn{background:color-mix(in srgb,var(--warn) 16%,var(--card));color:var(--warn)}
+.skb-badge-mid{background:var(--soft);color:var(--muted)}
 .skb-badge-gugur{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
 .sub{margin-top:2px;font-size:12px;color:var(--muted);line-height:1.4}
 .jenjang-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
@@ -378,6 +381,17 @@ tbody tr.row:hover .ttl{color:var(--primary)}
 .rk-disclaimer h3{margin-top:0!important;color:var(--warn)!important}
 .rk-check-help{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--muted);font-weight:400}
 .rk-check{grid-column:1 / -1;display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--ink);padding-top:6px;margin-top:2px;border-top:1px solid var(--line)}
+.rk-excl{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:8px;margin-top:2px;font-size:13.5px}
+.rk-excl summary{cursor:pointer;color:var(--ink);list-style:none}
+.rk-excl summary::-webkit-details-marker{display:none}
+.rk-excl summary::before{content:'▸ ';color:var(--muted)}
+.rk-excl[open] summary::before{content:'▾ '}
+.rk-excl-count{color:var(--primary);font-weight:600}
+.rk-excl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin-top:8px}
+.rk-excl-grid label{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.rk-excl-grid input{width:15px;height:15px;accent-color:var(--primary);flex:0 0 auto}
+.rk-excl-actions{margin-top:6px}
+.rk-excl-actions button{background:none;border:0;padding:0;color:var(--primary);cursor:pointer;font-size:12.5px;text-decoration:underline}
 .rk-check input{margin-top:4px;width:16px;height:16px;accent-color:var(--primary);flex:0 0 auto}
 .rk-dropzone{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:28px 16px;border:2px dashed var(--line);border-radius:14px;background:var(--soft);color:var(--muted);cursor:pointer;transition:border-color .15s,background .15s}
 .rk-dropzone:hover,.rk-dropzone:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
@@ -845,7 +859,7 @@ tbody tr.row:nth-child(even):hover{background:color-mix(in srgb,var(--primary) 7
     </div>
     <div class="rk-banner" style="margin:14px 20px 0">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-      <span><strong>Pelamar</strong> = sudah buat akun SSCASN, isi biodata &amp; pilih formasi, tapi belum tentu menuntaskan pendaftaran. <strong>Submit</strong> = sudah mengunggah seluruh dokumen dan menekan tombol finalisasi — angka ini yang mencerminkan jumlah pesaing riil ke tahap seleksi administrasi. Badge "x" menunjukkan rasio Pelamar berbanding Submit. Data resmi akun Instagram <a href="https://www.instagram.com/p/DgrDG3mkwDz/?img_index=2" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">@BKNgoid</a>, per 14 Desember 2026 14.30 WIB — jumlah Pelamar terus bertambah selama masa pendaftaran berlangsung.</span>
+      <span><strong>Pelamar</strong> = sudah buat akun SSCASN, isi biodata &amp; pilih formasi, tapi belum tentu menuntaskan pendaftaran. <strong>Submit</strong> = sudah mengunggah seluruh dokumen dan menekan tombol finalisasi — angka ini yang mencerminkan jumlah pesaing riil ke tahap seleksi administrasi. Badge "x" menunjukkan rasio Pelamar berbanding Submit, dan badge hijau "▲" menunjukkan tambahan Submit sejak pembaruan sebelumnya (14 Desember 2026 14.30 WIB). Badge di kolom Rasio Pesaing menandai tingkat persaingan berdasarkan Submit per 1 kursi formasi: <strong>Sangat ketat</strong> ≥ 50:1, <strong>Ketat</strong> 20–50:1, <strong>Sedang</strong> 10–20:1, <strong>Longgar</strong> &lt; 10:1. Data resmi akun Instagram <a href="https://www.instagram.com/p/DhCimeik87j/?img_index=2" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">@BKNgoid</a>, per 17 Desember 2026 08.00 WIB — jumlah Pelamar terus bertambah selama masa pendaftaran berlangsung.</span>
     </div>
     <div class="table-wrap">
       <table id="instansiTbl">
@@ -973,6 +987,11 @@ tbody tr.row:nth-child(even):hover{background:color-mix(in srgb,var(--primary) 7
             <input type="checkbox" id="rkNasional">
             <span><strong>Bersedia ditempatkan di seluruh Indonesia</strong> — jika tidak dicentang, hanya formasi di provinsi domisili Anda yang dicari</span>
           </label>
+          <details class="rk-excl" id="rkExclWrap">
+            <summary><strong>Instansi yang tidak diinginkan</strong> <span class="rk-excl-count" id="rkExclCount"></span> — formasi dari instansi yang dicentang tidak akan dicari</summary>
+            <div class="rk-excl-grid" id="rkExclGrid"></div>
+            <div class="rk-excl-actions"><button type="button" id="rkExclClear">Hapus semua pilihan</button></div>
+          </details>
           <label class="rk-check">
             <input type="checkbox" id="rkCumLaude">
             <span><strong>Lulusan cum laude</strong> — centang untuk mencari formasi khusus Cumlaude
@@ -2606,9 +2625,46 @@ ${formasiCellsHtml(item)}      </tr>`;
 }
 
 /* ================= RENDER TAB DAFTAR INSTANSI (24) ================= */
+// Tingkat persaingan: jumlah Submit per 1 kursi formasi (Submit / Total Resmi).
+function tingkatPersaingan(perKursi) {
+  const v = Number(perKursi) || 0;
+  const txt = v >= 10 ? Math.round(v).toString() : v.toFixed(1).replace('.', ',');
+  if (v >= 50) return { label: 'Sangat ketat', cls: 'skb-badge-gugur', perKursi: txt };
+  if (v >= 20) return { label: 'Ketat', cls: 'skb-badge-warn', perKursi: txt };
+  if (v >= 10) return { label: 'Sedang', cls: 'skb-badge-mid', perKursi: txt };
+  return { label: 'Longgar', cls: 'skb-badge-up', perKursi: txt };
+}
+
 // Jumlah pelamar & submit per instansi — data resmi akun Instagram BKN
-// (@BKNgoid, https://www.instagram.com/p/DgrDG3mkwDz/), per 14 Desember 2026 14.30 WIB.
+// (@BKNgoid, https://www.instagram.com/p/DhCimeik87j/), per 17 Desember 2026 08.00 WIB.
 const PELAMAR_SUBMIT_BKN = {
+  kemenhut: { pelamar: 306991, submit: 180039 },
+  kemenimipas: { pelamar: 259588, submit: 151922 },
+  kemenkum: { pelamar: 182335, submit: 114332 },
+  bps: { pelamar: 174023, submit: 105358 },
+  kemenham: { pelamar: 135432, submit: 83930 },
+  kementan: { pelamar: 115583, submit: 68979 },
+  kemendikdasmen: { pelamar: 91762, submit: 44622 },
+  bpkp: { pelamar: 81315, submit: 48897 },
+  mahkamahagung: { pelamar: 78826, submit: 32145 },
+  kemdiktisaintek: { pelamar: 78294, submit: 40852 },
+  bgn: { pelamar: 77209, submit: 39976 },
+  kemenkop: { pelamar: 60536, submit: 36636 },
+  kkp: { pelamar: 57396, submit: 34260 },
+  bpk: { pelamar: 50203, submit: 26405 },
+  kemenkes: { pelamar: 49290, submit: 28023 },
+  kemenkeu: { pelamar: 44535, submit: 26137 },
+  kemenag: { pelamar: 34670, submit: 22020 },
+  bkkbn: { pelamar: 24424, submit: 13421 },
+  bssn: { pelamar: 22424, submit: 5439 },
+  polri: { pelamar: 17778, submit: 8020 },
+  kejaksaan: { pelamar: 10361, submit: 4491 },
+  kemenlu: { pelamar: 7852, submit: 3322 },
+  bin: { pelamar: 6711, submit: 1782 }
+};
+
+// Snapshot sebelumnya (14 Desember 2026 14.30 WIB), dipakai untuk badge pertumbuhan Submit.
+const PELAMAR_SUBMIT_SEBELUMNYA = {
   kemenhut: { pelamar: 234001, submit: 123684 },
   kemenimipas: { pelamar: 196070, submit: 102614 },
   kemenkum: { pelamar: 141086, submit: 80202 },
@@ -2721,7 +2777,11 @@ function renderInstansiTab() {
         if (!ps) return '<span class="sub">–</span>';
         const rasio = ps.submit > 0 ? (ps.pelamar / ps.submit) : null;
         const rasioHtml = rasio ? `<span class="skb-badge skb-st-partial" style="margin-inline-start:6px" title="Pelamar dibagi Submit">${rasio.toFixed(1).replace('.', ',')}x</span>` : '';
-        return `${fmtNum(ps.pelamar)} / <strong>${fmtNum(ps.submit)}</strong>${rasioHtml}`;
+        const prev = PELAMAR_SUBMIT_SEBELUMNYA[ins.kode];
+        const dSub = prev ? ps.submit - prev.submit : 0;
+        const dPel = prev ? ps.pelamar - prev.pelamar : 0;
+        const growHtml = dSub > 0 ? `<span class="skb-badge skb-badge-up" style="margin-inline-start:6px" title="Tambahan sejak 14 Des 2026 14.30 WIB: Submit +${fmtNum(dSub)}, Pelamar +${fmtNum(dPel)}">▲ +${fmtNum(dSub)}</span>` : '';
+        return `${fmtNum(ps.pelamar)} / <strong>${fmtNum(ps.submit)}</strong>${rasioHtml}${growHtml}`;
       })()}</td>
       <td class="num num-tab">${(() => {
         const ps = PELAMAR_SUBMIT_BKN[ins.kode];
@@ -2729,7 +2789,8 @@ function renderInstansiTab() {
         if (!ps.submit) return '<span class="sub">–</span>';
         if (!ps.submit) return '<span class="sub">–</span>';
         const rasio = totalResmi / ps.submit;
-        return `<span title="Total Resmi dibagi Submit">${fmtNum(totalResmi)} / ${fmtNum(ps.submit)} = <strong>${rasio.toFixed(2).replace('.', ',')}</strong></span>`;
+        const t = tingkatPersaingan(ps.submit / totalResmi);
+        return `<span title="Total Resmi dibagi Submit">${fmtNum(totalResmi)} / ${fmtNum(ps.submit)} = <strong>${rasio.toFixed(2).replace('.', ',')}</strong></span><br><span class="skb-badge ${t.cls}" style="margin-top:4px" title="Rata-rata ${t.perKursi} Submit untuk setiap 1 kursi formasi">${t.label} · ${t.perKursi}:1</span>`;
       })()}</td>
       <td class="num">
         <div style="display:flex;gap:6px;justify-content:flex-end">
@@ -4218,7 +4279,7 @@ async function downloadInstansiPdf() {
     row('Pelamar', 'Sudah membuat akun SSCASN, mengisi biodata, dan memilih formasi, tetapi belum tentu menuntaskan pendaftaran.');
     row('Submit', 'Sudah mengunggah seluruh dokumen dan menekan tombol finalisasi. Angka ini yang mencerminkan jumlah pesaing riil ke tahap seleksi administrasi.');
     row('Rasio Pesaing', 'Total formasi resmi instansi dibagi jumlah Submit. Makin besar angkanya, persaingan per formasi makin longgar. Hanya tambahan pertimbangan.');
-    row('Sumber Data', 'Nomor surat dan total formasi: surat pengumuman resmi tiap instansi. Pelamar dan Submit: akun Instagram resmi @BKNgoid per 14 Desember 2026 pukul 14.30 WIB, dan terus berubah selama masa pendaftaran.');
+    row('Sumber Data', 'Nomor surat dan total formasi: surat pengumuman resmi tiap instansi. Pelamar dan Submit: akun Instagram resmi @BKNgoid per 17 Desember 2026 pukul 08.00 WIB, dan terus berubah selama masa pendaftaran.');
     y += 14;
     ensure(250);
     bar('Penafian (Disclaimer)');
@@ -4719,7 +4780,7 @@ function initRetrokarirTab() {
     const progress = rkStartProgress();
     const fd = new FormData();
     fd.append('cvText', rkCvText);
-    fd.append('userData', JSON.stringify({ fullName: nama, birthDate: tglLahir, domisili, bersediaNasional: nasionalOk, penyandangDisabilitas: disabilitas, cumLaude, pernahMenikah, sertifikatBahasa }));
+    fd.append('userData', JSON.stringify({ fullName: nama, birthDate: tglLahir, domisili, bersediaNasional: nasionalOk, penyandangDisabilitas: disabilitas, cumLaude, pernahMenikah, sertifikatBahasa, instansiDikecualikan: rkExcludedInstansi() }));
     rkRequestAdvice(() => {
       const f = new FormData();
       f.append('cvText', rkCvText);
@@ -4757,6 +4818,27 @@ function initRetrokarirTab() {
   });
 }
 
+function initRkExclusion() {
+  const grid = $('rkExclGrid');
+  if (!grid) return;
+  grid.innerHTML = INSTANSI_LIST.map(ins =>
+    `<label title="${esc(ins.nama)}"><input type="checkbox" value="${esc(ins.kode)}"> ${esc(ins.singkatan || ins.kode)}</label>`
+  ).join('');
+  const upd = () => {
+    const n = grid.querySelectorAll('input:checked').length;
+    $('rkExclCount').textContent = n ? `(${n} dipilih)` : '';
+  };
+  grid.addEventListener('change', upd);
+  $('rkExclClear').addEventListener('click', () => {
+    grid.querySelectorAll('input:checked').forEach(c => { c.checked = false; });
+    upd();
+  });
+  $('rkForm').addEventListener('reset', () => setTimeout(upd, 0));
+}
+function rkExcludedInstansi() {
+  return [...document.querySelectorAll('#rkExclGrid input:checked')].map(c => c.value);
+}
+
 /* ================= INISIALISASI ================= */
 applyTheme();
 populateProvinsiSelect();
@@ -4765,6 +4847,7 @@ populateRkDomisiliSelect();
 setupCombo('fJurusan', 'fJurusanTrigger', 'fJurusanTriggerLabel', 'fJurusanPanel', 'fJurusanSearchInput', 'fJurusanList', 'fJurusanClear');
 setupCombo('fProvinsi', 'fProvinsiTrigger', 'fProvinsiTriggerLabel', 'fProvinsiPanel', 'fProvinsiSearchInput', 'fProvinsiList', 'fProvinsiClear');
 initRetrokarirTab();
+initRkExclusion();
 {
   const t = new URL(location.href).searchParams.get('tab');
   if (VALID_TABS.includes(t)) state.tab = t;

@@ -736,6 +736,7 @@ function normalizeMatchingProfile(raw) {
     cumLaude: !!p.cumLaude,
     pernahMenikah: !!p.pernahMenikah,
     sertifikatBahasa: !!p.sertifikatBahasa,
+    instansiDikecualikan: Array.isArray(p.instansiDikecualikan) ? p.instansiDikecualikan.filter(k => typeof k === 'string').slice(0, 100) : [],
   };
 }
 
@@ -789,7 +790,8 @@ app.post('/api/match-formasi', upload.single('cv'), async (req, res) => {
     );
     const age = computeAge(profile.birthDate);
 
-    const formasiList = await getFormasiData();
+    const excluded = new Set(profile.instansiDikecualikan);
+    const formasiList = (await getFormasiData()).filter(f => !excluded.has(f.instansi_kode));
     const candidates = preselectCandidates(
       formasiList,
       { age, domisili: profile.domisili, bersediaNasional: profile.bersediaNasional, cvText, disabilitas: profile.penyandangDisabilitas, cumLaude: profile.cumLaude, pernahMenikah: profile.pernahMenikah, sertifikatBahasa: profile.sertifikatBahasa },
